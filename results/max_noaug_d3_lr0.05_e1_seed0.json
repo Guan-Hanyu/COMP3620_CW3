@@ -1,0 +1,31 @@
+{
+  "settings": {
+    "pool": "max",
+    "augment": false,
+    "max_shift": 4,
+    "seed": 0,
+    "lr": 0.05,
+    "n_epochs": 1,
+    "n_blocks": 3
+  },
+  "test_acc": 0.5725,
+  "consistency": {
+    "1": 0.912825,
+    "2": 0.868,
+    "3": 0.813075,
+    "4": 0.769575,
+    "6": 0.67385,
+    "8": 0.577925
+  },
+  "history": {
+    "train_loss": [
+      1.2719844237136841
+    ],
+    "train_acc": [
+      0.5366
+    ],
+    "test_acc": [
+      0.5725
+    ]
+  }
+}

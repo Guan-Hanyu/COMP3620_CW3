@@ -1,4 +1,6 @@
+import json
 import random
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -157,3 +159,85 @@ def train(model, train_loader, test_loader, lr=0.05, n_epochs=30):
               f"train accuracy {history['train_acc'][-1]:.3f}, test accuracy {history['test_acc'][-1]:.3f}")
 
     return history
+
+# ---- 5. Shift consistency ----
+
+# Pad by p pixels, then crop a window back to the original size. The centre
+# window starts at (p, p); moving it left by dx shows the content shifted right
+# by dx. Images are already normalised, so padding with 0 fills in the mean colour.
+def shift_images(images, dx, dy):
+    p = max(abs(dx), abs(dy))
+    H, W = images.shape[-2:]
+    padded = F.pad(images, (p, p, p, p))
+    return padded[..., p - dy:p - dy + H, p - dx:p - dx + W]
+
+
+# We compare with the prediction on the original image, not with the label:
+# a wrong prediction that stays the same after shifting still counts as stable.
+@torch.no_grad()
+def shift_consistency(model, loader, ks=(1, 2, 3, 4, 6, 8)):
+    model.eval()
+    directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]   # right, left, down, up
+    n_same = {k: 0 for k in ks}
+    n_total = 0
+    for images, _ in loader:
+        images = images.to(DEVICE)
+        predicted = model(images).argmax(dim=1)
+        for k in ks:
+            for sx, sy in directions:
+                predicted_shifted = model(shift_images(images, k * sx, k * sy)).argmax(dim=1)
+                n_same[k] += (predicted_shifted == predicted).sum().item()
+        n_total += len(images)
+    return {k: n_same[k] / (n_total * len(directions)) for k in ks}
+
+# ---- 6. Saving and loading results ----
+
+RESULTS_DIR = Path('results')
+
+
+# lr and n_epochs are part of the name, so a short test run or a tuning run
+# can never be read back as the result of the full experiment.
+def make_run_name(pool, augment, max_shift, seed, lr, n_epochs, n_blocks):
+    aug = f'aug{max_shift}' if augment else 'noaug'
+    return f'{pool}_{aug}_d{n_blocks}_lr{lr}_e{n_epochs}_seed{seed}'
+
+
+# JSON turns the integer keys of the consistency dictionary into strings,
+# so they are turned back into integers when the file is read.
+def run_experiment(pool='max', augment=False, max_shift=4, seed=0, lr=0.05, n_epochs=30,
+                   n_blocks=3, quick=True):
+    settings = {'pool': pool, 'augment': augment, 'max_shift': max_shift, 'seed': seed,
+                'lr': lr, 'n_epochs': n_epochs, 'n_blocks': n_blocks}
+    name = make_run_name(**settings)
+    json_path = RESULTS_DIR / f'{name}.json'
+
+    if quick and json_path.exists():
+        with open(json_path) as f:
+            results = json.load(f)
+        results['consistency'] = {int(k): c for k, c in results['consistency'].items()}
+        return results
+
+    train_loader, test_loader = get_loaders(augment=augment, max_shift=max_shift, seed=seed)
+    model = build_model(pool=pool, seed=seed, n_blocks=n_blocks)
+    history = train(model, train_loader, test_loader, lr=lr, n_epochs=n_epochs)
+    results = {'settings': settings,
+               'test_acc': history['test_acc'][-1],
+               'consistency': shift_consistency(model, test_loader),
+               'history': history}
+
+    RESULTS_DIR.mkdir(exist_ok=True)
+    with open(json_path, 'w') as f:
+        json.dump(results, f, indent=2)
+    torch.save(model.state_dict(), RESULTS_DIR / f'{name}.pt')
+    return results
+
+
+# Only the weights are saved, so old files still load after the model code changes,
+# as long as the layers keep their names and shapes.
+def load_model(results):
+    settings = results['settings']
+    model = build_model(pool=settings['pool'], seed=settings['seed'], n_blocks=settings['n_blocks'])
+    weights = torch.load(RESULTS_DIR / f'{make_run_name(**settings)}.pt', map_location=DEVICE)
+    model.load_state_dict(weights)
+    model.eval()
+    return model
