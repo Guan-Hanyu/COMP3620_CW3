@@ -77,11 +77,48 @@ def build_conv_unit(c_in, c_out):
                          nn.ReLU())
 
 
-# The downsampling layer is the variable under study. Max pooling does not use c,
-# but BlurPool blurs each channel separately and will need it.
+class BlurPool(nn.Module):
+    """Fixed, channel-wise low-pass filtering followed by stride-2 sampling.
+
+    The 3 x 3 kernel is the outer product of [1, 2, 1] / 4 with itself.
+    Reflection padding keeps constant feature maps constant at their borders.
+    This layer does not include the dense maximum operation; build_downsample
+    composes the two operations for the anti-aliased max-pooling condition.
+    """
+
+    def __init__(self, channels):
+        super().__init__()
+        if isinstance(channels, bool) or not isinstance(channels, int) or channels < 1:
+            raise ValueError('channels must be a positive integer')
+        self.channels = channels
+        kernel = torch.tensor([[1., 2., 1.],
+                               [2., 4., 2.],
+                               [1., 2., 1.]]) / 16
+        # A buffer follows .to(device/dtype) and is saved in checkpoints,
+        # but is not a parameter that the optimiser can update.
+        self.register_buffer('kernel', kernel[None, None].repeat(channels, 1, 1, 1))
+
+    def forward(self, images):
+        if images.ndim != 4 or images.shape[1] != self.channels:
+            raise ValueError(f'expected NCHW input with {self.channels} channels')
+        if not images.is_floating_point():
+            raise TypeError('BlurPool expects floating-point features')
+        if min(images.shape[-2:]) < 2:
+            raise ValueError('reflection padding requires height and width of at least 2')
+        padded = F.pad(images, (1, 1, 1, 1), mode='reflect')
+        return F.conv2d(padded, self.kernel, stride=2, groups=self.channels)
+
+    def extra_repr(self):
+        return f'channels={self.channels}, filter_size=3, stride=2, padding=reflect'
+
+
+# Keep the dense maximum in both conditions. Only the blur branch inserts a
+# low-pass filter before decimation, as in Zhang (2019), Section 3.2.
 def build_downsample(pool, c):
     if pool == 'max':
         return nn.MaxPool2d(kernel_size=2, stride=2)
+    if pool == 'blur':
+        return nn.Sequential(nn.MaxPool2d(kernel_size=2, stride=1), BlurPool(c))
     raise ValueError(f'unknown downsampling method: {pool!r}')
 
 

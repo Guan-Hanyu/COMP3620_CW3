@@ -1,0 +1,18 @@
+test_available_accelerators_preserve_device_and_allow_backprop (test_blurpool.AcceleratorTests.test_available_accelerators_preserve_device_and_allow_backprop) ... skipped 'No supported accelerator available in this process'
+test_channel_constants_are_preserved_including_borders (test_blurpool.BlurPoolTests.test_channel_constants_are_preserved_including_borders) ... ok
+test_filter_is_normalised_fixed_and_in_state_dict (test_blurpool.BlurPoolTests.test_filter_is_normalised_fixed_and_in_state_dict) ... ok
+test_filter_suppresses_a_nyquist_checkerboard (test_blurpool.BlurPoolTests.test_filter_suppresses_a_nyquist_checkerboard) ... ok
+test_float64_input_gradients_are_finite_and_filter_has_no_gradient (test_blurpool.BlurPoolTests.test_float64_input_gradients_are_finite_and_filter_has_no_gradient) ... ok
+test_invalid_inputs_are_rejected (test_blurpool.BlurPoolTests.test_invalid_inputs_are_rejected) ... ok
+test_numerical_values_match_independent_numpy_reference (test_blurpool.BlurPoolTests.test_numerical_values_match_independent_numpy_reference) ... ok
+test_output_shapes_match_max_pool_on_even_odd_and_rectangular_inputs (test_blurpool.BlurPoolTests.test_output_shapes_match_max_pool_on_even_odd_and_rectangular_inputs) ... ok
+test_blur_checkpoint_roundtrip_preserves_predictions (test_blurpool.ModelIntegrationTests.test_blur_checkpoint_roundtrip_preserves_predictions) ... ok
+test_both_conditions_start_with_identical_learnable_weights (test_blurpool.ModelIntegrationTests.test_both_conditions_start_with_identical_learnable_weights) ... ok
+test_existing_max_checkpoint_still_loads (test_blurpool.ModelIntegrationTests.test_existing_max_checkpoint_still_loads) ... ok
+test_three_and_four_block_models_keep_expected_spatial_sizes (test_blurpool.ModelIntegrationTests.test_three_and_four_block_models_keep_expected_spatial_sizes) ... ok
+test_training_and_shared_consistency_work_with_blur_model (test_blurpool.ModelIntegrationTests.test_training_and_shared_consistency_work_with_blur_model) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.520s
+
+OK (skipped=1)

@@ -1,0 +1,39 @@
+{
+  "verification_date": "2026-11-23",
+  "base_commit": "3139d197c4f89c9bed1bf3ada1a46c351a6ea6e8",
+  "command": "python -m unittest discover -s tests -v",
+  "original_local_command": "../../.venv/bin/python -m unittest discover -s tests -v",
+  "working_directory": "repository root",
+  "exit_code": 0,
+  "tests_discovered": 13,
+  "passed": 12,
+  "skipped": 1,
+  "failures": 0,
+  "errors": 0,
+  "unittest_reported_seconds": 0.52,
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "verified_device": "cpu",
+    "float_dtypes_checked": [
+      "float32",
+      "float64"
+    ]
+  },
+  "skip_reason": "No supported accelerator available in the verification process",
+  "synthetic_training": {
+    "examples": 8,
+    "epochs": 1,
+    "width": 4,
+    "blocks": 3,
+    "purpose": "interface, optimiser, gradient and shared evaluation checks only"
+  },
+  "formal_dataset_training_performed": false,
+  "school_kernel_verified": false,
+  "raw_output": "B_TEST_LOG.txt",
+  "sha256": {
+    "cw3.py": "85ca79e03b6b0a35da2a22f29a2d1039e871181380c36b424fbfc80ebf394210",
+    "tests/test_blurpool.py": "515dff963bbd2186f0974bc6ea85c4689eaf43939e8cf698ca988f516e93037b"
+  }
+}
