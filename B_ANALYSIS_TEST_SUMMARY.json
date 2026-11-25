@@ -1,0 +1,69 @@
+{
+  "verification_date": "2026-11-25",
+  "base_commit": "e2e4ff948a8d71803c438c7b06266d246d1e0660",
+  "command": "python -m unittest discover -s tests -v",
+  "working_directory": "repository root",
+  "execution_location": "complete temporary immutable-base snapshot plus exact working analysis files",
+  "reason_for_temporary_environment": "original environment and fixture files contain dataless cloud placeholders",
+  "exit_code": 0,
+  "tests_discovered": 37,
+  "passed": 36,
+  "skipped": 1,
+  "failures": 0,
+  "errors": 0,
+  "analysis_tests": 24,
+  "existing_component_tests": 13,
+  "unittest_reported_seconds": 7.076,
+  "skip_reason": "No supported accelerator available in verification process",
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "device": "cpu"
+  },
+  "c_branch_compatibility": {
+    "branch": "c-augmentation",
+    "commit": "c091b359f963934dde716c8a03a17da12dbd35ad",
+    "command": "python -m unittest discover -s tests -p test_b_analysis.py -v",
+    "checks": {
+      "total": 24,
+      "passed": 24,
+      "skipped": 0,
+      "seconds": 6.772
+    },
+    "log": "B_ANALYSIS_C_COMPAT_LOG.txt"
+  },
+  "full_synthetic_demo": {
+    "samples": 4,
+    "prediction_rows": 36,
+    "feature_rows": 648,
+    "distances": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "trained": false,
+    "kind": "synthetic_demo"
+  },
+  "command_paths_checked": [
+    "demo",
+    "run with missing dataset fails without download or success output",
+    "summarise"
+  ],
+  "formal_dataset_experiment_completed": false,
+  "school_kernel_verified": false,
+  "raw_output": "B_ANALYSIS_TEST_LOG.txt",
+  "sha256": {
+    "cw3.py": "85ca79e03b6b0a35da2a22f29a2d1039e871181380c36b424fbfc80ebf394210",
+    "b_analysis.py": "c544dafde9b33f88b4241cdd841fab5466415f1ef17e223ba38bea03daf258f3",
+    "tests/test_blurpool.py": "515dff963bbd2186f0974bc6ea85c4689eaf43939e8cf698ca988f516e93037b",
+    "tests/test_b_analysis.py": "6a2cf6844ad26abf664430d8efca365acd91a14b7e0734f46d0d6d46e9185d18"
+  }
+}
