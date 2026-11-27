@@ -47,3 +47,7 @@ python b_analysis.py demo --padding mean --output analysis/demo.json
 该演示使用合成数据和未训练模型，不下载数据。新一轮组件与分析验证见 `B_ANALYSIS_TEST_SUMMARY.json`；正式四条件结果、最终笔记本整合及学校内核运行仍待完成。
 
 C 已在 `c-augmentation` 分支加入验证集和初步调参脚本，该训练接口尚未合并进本分支。分析模块已单独对该版本作兼容检查；正式训练应整合并使用验证集流程，不能把本分支原有的训练／测试接口当作已更新的调参流程。
+
+## B 的笔记本
+
+`notebooks/NB2_B_analysis_draft.ipynb` 是可执行的 B 部分草稿，展示关键池化和分析代码、合成诊断及注明来源的 C 调参表。本机干净内核检查已通过；正式四条件结果和 C 的完整训练仍待接入，学校环境尚未核验。运行范围及配置说明见 `notebooks/README.md`。

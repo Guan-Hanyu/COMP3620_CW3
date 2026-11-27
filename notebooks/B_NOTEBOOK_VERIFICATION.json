@@ -1,0 +1,19 @@
+{
+  "verification_date": "2026-11-27",
+  "notebook": "NB2_B_analysis_draft.ipynb",
+  "executed_code_cells": 13,
+  "total_cells": 22,
+  "elapsed_seconds": 3.339,
+  "fresh_kernel": true,
+  "visible_core_source_matches_tested_module": true,
+  "quick": true,
+  "diagnostic_kind": "synthetic_demo",
+  "formal_reports_loaded": 0,
+  "four_condition_evidence_present": false,
+  "synthetic_cache_guard_verified": true,
+  "full_group_training_included": false,
+  "school_kernel_verified": false,
+  "notebook_sha256": "001df09c99701b13f880a75e0db90f01b35ef9cd5156acdcba0e4810aac1565a",
+  "analysis_source_sha256": "c544dafde9b33f88b4241cdd841fab5466415f1ef17e223ba38bea03daf258f3",
+  "note": "B-only executable draft; not a completed final NB2 or evidence of model robustness."
+}

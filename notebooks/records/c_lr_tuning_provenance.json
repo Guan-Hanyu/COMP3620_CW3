@@ -1,0 +1,9 @@
+{
+  "repository": "Guan-Hanyu/COMP3620_CW3",
+  "commit": "d1aec070b579fca1f5c49772c8cb26a5a8614973",
+  "path": "results/lr_tuning.csv",
+  "git_blob": "6d7ac4a6e7be8c3dd83683097aec477b275d17e6",
+  "note": "Snapshot of C uploaded records; no new training was performed for this notebook.",
+  "normalization": "CRLF converted to LF; CSV records unchanged",
+  "snapshot_sha256": "bfc2b3c0f915396a1c2b704e2356b418da1708a598f9618b3b27f8047ed6b54d"
+}
