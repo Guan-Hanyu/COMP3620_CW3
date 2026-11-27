@@ -1,4 +1,4 @@
-"""Execute the B draft in a fresh isolated kernel and record its actual scope."""
+"""Check the B notebook in an isolated kernel."""
 
 import argparse
 import ast
@@ -76,7 +76,7 @@ def main():
     assert all(cell.execution_count is not None for cell in nb.cells if cell.cell_type == 'code')
     text = '\n'.join(output.get('text', '') for cell in nb.cells if cell.cell_type == 'code'
                      for output in cell.outputs if output.output_type == 'stream')
-    assert 'No empirical conclusion is produced.' in text
+    assert 'No trained-model reports are available.' in text
     assert '"formal_reports_loaded": 0' in text
     assert '"four_condition_evidence_present": false' in text
     assert '"synthetic_cache_rejected": true' in text
@@ -99,7 +99,6 @@ def main():
         'school_kernel_verified': False,
         'notebook_sha256': hashlib.sha256(notebook_path.read_bytes()).hexdigest(),
         'analysis_source_sha256': hashlib.sha256(source_text.encode()).hexdigest(),
-        'note': 'B-only executable draft; not a completed final NB2 or evidence of model robustness.'
     }
     (here / 'B_NOTEBOOK_VERIFICATION.json').write_text(json.dumps(record, indent=2) + '\n')
     print(json.dumps(record, indent=2))

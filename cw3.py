@@ -78,13 +78,7 @@ def build_conv_unit(c_in, c_out):
 
 
 class BlurPool(nn.Module):
-    """Fixed, channel-wise low-pass filtering followed by stride-2 sampling.
-
-    The 3 x 3 kernel is the outer product of [1, 2, 1] / 4 with itself.
-    Reflection padding keeps constant feature maps constant at their borders.
-    This layer does not include the dense maximum operation; build_downsample
-    composes the two operations for the anti-aliased max-pooling condition.
-    """
+    """Apply a fixed low-pass filter per channel before stride-2 sampling."""
 
     def __init__(self, channels):
         super().__init__()
@@ -94,8 +88,6 @@ class BlurPool(nn.Module):
         kernel = torch.tensor([[1., 2., 1.],
                                [2., 4., 2.],
                                [1., 2., 1.]]) / 16
-        # A buffer follows .to(device/dtype) and is saved in checkpoints,
-        # but is not a parameter that the optimiser can update.
         self.register_buffer('kernel', kernel[None, None].repeat(channels, 1, 1, 1))
 
     def forward(self, images):
@@ -112,12 +104,11 @@ class BlurPool(nn.Module):
         return f'channels={self.channels}, filter_size=3, stride=2, padding=reflect'
 
 
-# Keep the dense maximum in both conditions. Only the blur branch inserts a
-# low-pass filter before decimation, as in Zhang (2019), Section 3.2.
 def build_downsample(pool, c):
     if pool == 'max':
         return nn.MaxPool2d(kernel_size=2, stride=2)
     if pool == 'blur':
+        # Keep the max operation and filter before downsampling.
         return nn.Sequential(nn.MaxPool2d(kernel_size=2, stride=1), BlurPool(c))
     raise ValueError(f'unknown downsampling method: {pool!r}')
 

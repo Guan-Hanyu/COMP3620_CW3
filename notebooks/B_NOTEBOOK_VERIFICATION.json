@@ -2,8 +2,8 @@
   "verification_date": "2026-11-27",
   "notebook": "NB2_B_analysis_draft.ipynb",
   "executed_code_cells": 13,
-  "total_cells": 22,
-  "elapsed_seconds": 3.339,
+  "total_cells": 20,
+  "elapsed_seconds": 4.387,
   "fresh_kernel": true,
   "visible_core_source_matches_tested_module": true,
   "quick": true,
@@ -13,7 +13,6 @@
   "synthetic_cache_guard_verified": true,
   "full_group_training_included": false,
   "school_kernel_verified": false,
-  "notebook_sha256": "001df09c99701b13f880a75e0db90f01b35ef9cd5156acdcba0e4810aac1565a",
-  "analysis_source_sha256": "c544dafde9b33f88b4241cdd841fab5466415f1ef17e223ba38bea03daf258f3",
-  "note": "B-only executable draft; not a completed final NB2 or evidence of model robustness."
+  "notebook_sha256": "7e570161d2fec01c5c93017f6f9e4fee94f8ad47a4c1d1d8ba72b5c0032fd8f0",
+  "analysis_source_sha256": "09311ce2c13545c555324ceb303faa4f5d99a2417b9771d448d27e4eeeef9423"
 }

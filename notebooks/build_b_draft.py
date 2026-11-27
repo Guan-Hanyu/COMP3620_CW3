@@ -1,4 +1,4 @@
-"""Build the B-only notebook from inspected, tested source definitions."""
+"""Build the B experiment notebook."""
 
 import argparse
 import ast
@@ -31,7 +31,6 @@ def main():
                       'outputs': [], 'source': textwrap.dedent(value).strip() + '\n'})
 
     def definitions(names, source=analysis_source, nodes=analysis_nodes):
-        # Include decorators as well as the function/class body.
         lines = source.splitlines()
         selected = []
         for name in names:
@@ -41,15 +40,9 @@ def main():
         code('\n\n\n'.join(selected))
 
     markdown('''
-    # NB2: B contribution draft — anti-aliased pooling and shift analysis
+    # NB2 — Anti-aliased pooling and shift analysis
 
-    This is the B contribution for integration into the group experiment notebook.
-    It contains executable key code, diagnostic checks and the formal-analysis entry point.
-    The complete group training experiment and final findings are not yet supplied.
-
-    The default quick run uses synthetic diagnostics and a real, attributed
-    learning-rate table from C. Synthetic outputs are labelled and cannot establish the
-    answer to the research question. No four-condition result is claimed here.
+    B draft. The four-condition training results are pending.
     ''')
     code('''
     QUICK = True
@@ -78,7 +71,6 @@ def main():
         raise FileNotFoundError('Open this notebook from the repository root or notebooks directory')
     sys.path.insert(0, str(PROJECT_ROOT))
     import cw3
-    import b_analysis as io_helpers
 
     torch.set_num_threads(2)
     DEVICE = torch.device('cpu')
@@ -86,28 +78,20 @@ def main():
     FORMAL_MANIFEST = PROJECT_ROOT / 'analysis' / 'b_formal_manifest.json'
     ''')
     markdown('''
-    ## Question and planned comparison
+    ## Question and design
 
-    The group question is whether anti-aliased downsampling still improves
-    small-shift robustness after translation augmentation. The four planned conditions
-    combine ordinary/anti-aliased pooling with augmentation off/on, using at least three
-    training seeds per condition. Learning rates are tuned separately by condition.
+    I test whether BlurPool helps after translation augmentation. I compare MaxPool
+    and BlurPool with augmentation on and off, using at least three matched seeds
+    per condition and tuning the learning rate separately for each condition.
 
-    The mechanism-based expectation is that filtering before subsampling
-    may retain an advantage outside the augmentation range. This is an expectation to test,
-    not a finding or a claim of exact translation invariance.
-
-    Method reference: [Zhang (2019), Section 3.2](https://proceedings.mlr.press/v97/zhang19a.html).
-    The following implementation retains a dense maximum before filtering and decimation.
-
-    I filter before subsampling because striding keeps only one sampling grid and can alias
-    high-frequency patterns. Low-pass filtering reduces this effect, but does not guarantee
-    exact invariance for every shift. I also use [Azulay and Weiss (2019)](https://www.jmlr.org/papers/v20/19-519.html)
-    to motivate checking the limits of translation augmentation.
+    Strided sampling can alias high-frequency features. Following
+    [Zhang (2019), §3.2](https://proceedings.mlr.press/v97/zhang19a.html), I apply
+    dense max pooling, then low-pass filtering before subsampling.
+    [Azulay and Weiss (2019)](https://www.jmlr.org/papers/v20/19-519.html) motivate
+    testing beyond the augmentation range, where I expect the filtering may still help.
     ''')
     definitions(['BlurPool'], model_source, model_nodes)
     code('''
-    # Execute the visible component on a diagnostic input.
     dense_max = nn.MaxPool2d(2, stride=1)
     diagnostic_pool = nn.Sequential(dense_max, BlurPool(1))
     diagnostic_input = torch.arange(64., dtype=torch.float32).reshape(1, 1, 8, 8)
@@ -118,31 +102,23 @@ def main():
     print('Component diagnostic:', tuple(diagnostic_output.shape), 'fixed normalized filter')
     ''')
     markdown('''
-    ## Metrics and spatial grids
+    ## Metrics
 
-    Accuracy compares a prediction with its label; consistency compares it
-    with the prediction on the unshifted input. A constant classifier can be perfectly
-    consistent while inaccurate, so both measures are needed.
+    Accuracy compares predictions with labels. Consistency compares predictions
+    before and after a shift. I report both inside and outside the training shift range.
 
-    Feature outputs are compared on the original grid, on integer-aligned
-    overlap, and on a common conservative interior region. Noninteger grid shifts and
-    missing support yield null values with reasons. They are not rounded or treated as zero.
-    The paired conditions use the same interior bound to avoid comparing different crops.
+    I measure cosine and relative L2 distances before and after each pooling layer.
+    I compare the original grids, integer-aligned overlap, and a shared border-free crop.
+    Unavailable comparisons are recorded as missing.
     ''')
     definitions(['LayerSpec', '_integer', 'poolnet_layer_specs'])
     definitions(['shift_with_fill', '_overlap', '_interior_mask', '_feature_sums', '_add_feature'])
-    markdown('''
-    The next cell handles feature snapshots and evaluation state. The following
-    cell performs the actual accuracy, consistency and feature computations with the
-    definitions visible above; it is not just an import of the analysis module.
-    ''')
     definitions(['_capture_features', '_forward'])
     definitions(['analyse_shifts'])
     markdown('''
-    ## Diagnostic execution — untrained model, synthetic inputs
+    ## Synthetic check
 
-    This check exercises all distances 0–8 and the inspected model geometry.
-    Scores below describe a diagnostic run only; no robustness advantage is inferred.
+    I check shifts of 0–8 pixels on four synthetic images with an untrained model.
     ''')
     code('''
     cw3.set_random_seed(0)
@@ -165,13 +141,10 @@ def main():
     print('Deepest-layer interior statuses:', sorted({row['status'] for row in deepest_interior}))
     ''')
     markdown('''
-    ## Existing real record: C's initial learning-rate table
+    ## Initial learning-rate results
 
-    The bundled CSV is attributed to C branch commit
-    `d1aec070b579fca1f5c49772c8cb26a5a8614973` and is a snapshot, not newly generated results.
-    It reports ordinary pooling without augmentation at three learning rates. It contains
-    validation accuracy, not shifted accuracy or intermediate features, and does not record
-    seed/width/epoch fields. It therefore does not supply the four-condition evidence below.
+    C's commit `d1aec07` reports validation accuracy for MaxPool without augmentation.
+    The table omits the seed, model width and training length.
     ''')
     code('''
     tuning_path = PROJECT_ROOT / 'notebooks' / 'records' / 'c_lr_tuning_20261126.csv'
@@ -184,19 +157,16 @@ def main():
     markdown('''
     ## Across-seed statistics
 
-    Each trained model is the unit of replication. Directions are averaged
-    inside each model before computing seed means, sample standard deviations and paired
-    blur-minus-max differences. Synthetic demo reports are rejected by the summariser.
-    Missing comparisons stay missing. A sample standard deviation is not a significance test.
+    I average directions within each model, then report means and sample standard
+    deviations across seeds. I pair BlurPool and MaxPool by seed.
     ''')
     definitions(['_model_metrics', '_spread', 'summarise_runs'])
     markdown('''
-    ## Formal evidence entry point
+    ## Trained-model evaluation
 
-    Quick mode loads actual cached analysis reports when a manifest is supplied.
-    Without it, the draft reports the missing evidence explicitly. Full mode reruns B's
-    analysis from real checkpoints and local test data; it does not train C's models or
-    download data. C's training cells must be integrated for the complete group's NB2.
+    Quick mode reads reports listed in `analysis/b_formal_manifest.json`. Full mode
+    evaluates those checkpoints on local test data. Run `b_analysis.py run` to create
+    cache files. The group training code is pending.
     ''')
     code('''
     def collect_formal_reports(manifest_path, quick):
@@ -207,9 +177,8 @@ def main():
         reports = []
         test_loader = None
         for run in runs:
-            report_path = PROJECT_ROOT / run['analysis_report']
             if quick:
-                report = json.loads(report_path.read_text())
+                report = json.loads((PROJECT_ROOT / run['analysis_report']).read_text())
             else:
                 from torchvision import datasets
                 if test_loader is None:
@@ -232,7 +201,6 @@ def main():
                     fill=fill, ks=manifest['ks'], layer_specs=poolnet_layer_specs(model),
                     settings=settings, kind='checkpoint_evaluation')
                 report['provenance'] = {'checkpoint_sha256': hashlib.sha256(checkpoint.read_bytes()).hexdigest()}
-                io_helpers.write_report(report, report_path)
             if report.get('kind') != 'checkpoint_evaluation':
                 raise ValueError('Formal evidence requires actual checkpoint evaluation reports')
             reports.append(report)
@@ -243,12 +211,11 @@ def main():
         print(json.dumps(formal_summary, indent=2))
     elif QUICK:
         formal_reports, formal_summary = [], None
-        print('Formal trained-model evidence was not supplied. No empirical conclusion is produced.')
+        print('No trained-model reports are available.')
     else:
         raise FileNotFoundError('Full analysis requires analysis/b_formal_manifest.json and real trained inputs')
     ''')
     code('''
-    # Negative diagnostic: a synthetic report must never be accepted as formal evidence.
     import tempfile
     synthetic_cache_rejected = False
     with tempfile.TemporaryDirectory() as temporary:
@@ -264,18 +231,6 @@ def main():
         else:
             raise AssertionError('Synthetic output was incorrectly accepted as formal evidence')
     print('Synthetic cache rejected:', synthetic_cache_rejected)
-    ''')
-    markdown('''
-    ## Interpretation to complete with actual evidence
-
-    The final B section must explain the effects inside and outside the agreed
-    augmentation range, where feature changes appear, seed variability and alternative
-    explanations. Current synthetic checks and the one-condition learning-rate table do not
-    answer those questions. D supplies the coordinated plots; A receives the explanation for NB3.
-
-    C/D must confirm the final range, padding and directions. C then supplies
-    tuned checkpoints and complete settings for matched seeds. If A changes model geometry,
-    feature grids must be checked again. No finding is prewritten in this draft.
     ''')
     code('''
     notebook_state = {

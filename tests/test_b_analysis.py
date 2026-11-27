@@ -1,5 +1,3 @@
-"""Hand-checkable diagnostics, not trained-model findings."""
-
 import copy
 import csv
 import json
@@ -226,7 +224,6 @@ class FeatureTests(unittest.TestCase):
 
 
 def summary_fixtures():
-    """Artificial numbers solely for checking aggregation arithmetic."""
     base = report(ProbeNet(constant=True), layer_specs=[analysis.LayerSpec('features', 1, 99, 0.)])
     reports = []
     for augment in [False, True]:

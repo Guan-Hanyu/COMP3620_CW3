@@ -1,8 +1,4 @@
-"""Shift robustness and spatially aligned feature checks for the group model.
-
-No training or dataset download is performed. The API accepts an existing test
-loader, so changes to the training/validation loader interface do not affect it.
-"""
+"""Evaluate predictions and feature alignment under image shifts."""
 
 import argparse
 from contextlib import contextmanager
@@ -52,11 +48,7 @@ def _integer(value, name, minimum=0):
 
 
 def poolnet_layer_specs(model):
-    """Derive grids before/after each downsampling in the inspected PoolNet.
-
-    Refuse changed architectures rather than silently assigning wrong strides
-    or receptive fields. Other models can supply their own LayerSpec sequence.
-    """
+    """Derive pre- and post-pooling feature grids for PoolNet."""
     if not isinstance(getattr(model, 'features', None), nn.Sequential):
         raise ValueError('Expected PoolNet.features; supply explicit LayerSpec values for another model')
     if not len(model.features) or len(model.features) % 3:
@@ -88,8 +80,7 @@ def poolnet_layer_specs(model):
                 and dense.padding == 0 and dense.dilation == 1 and not dense.ceil_mode):
             raise ValueError('Pooling geometry changed; supply explicit LayerSpec values')
         field += stride + extra_field
-        # Use the larger (blur-branch) support for BOTH conditions, so an
-        # interior comparison cannot improve merely by cropping more pixels.
+        # Compare both conditions on the same crop using the larger receptive field.
         shared_field += 3 * stride
         offset += stride / 2
         stride *= 2
@@ -98,7 +89,7 @@ def poolnet_layer_specs(model):
 
 
 def shift_with_fill(images, dx, dy, fill):
-    """Reuse D's shift geometry, with explicit scalar/per-channel normalized fill."""
+    """Shift images with scalar or per-channel fill in normalized coordinates."""
     if images.ndim != 4 or not images.is_floating_point():
         raise ValueError('Expected floating-point NCHW images')
     for value in (dx, dy):
@@ -211,11 +202,7 @@ def _add_feature(rows, key, a=None, b=None, status='ok', positions=0):
 @torch.no_grad()
 def analyse_shifts(model, loader, *, training_shift, fill, ks=tuple(range(9)),
                    layer_specs=(), max_batches=None, settings=None, kind='evaluation'):
-    """Measure accuracy/consistency and optionally raw/aligned feature distances.
-
-    Fill is in normalized input coordinates. Missing aligned/interior comparisons
-    are returned as null with a reason, never as zero error.
-    """
+    """Measure accuracy, consistency and feature distances; invalid pairs return null."""
     training_shift = _integer(training_shift, 'training_shift')
     ks = tuple(_integer(k, 'k') for k in ks)
     if not ks or len(set(ks)) != len(ks):
@@ -429,7 +416,7 @@ def summarise_runs(reports):
                    for extent in augmented_extents)
     return {'schema_version': 1, 'kind': 'seed_summary', 'conditions': summaries,
             'paired_comparisons': paired, 'four_conditions_present': complete,
-            'note': 'Sample SD describes seed spread; it is not a significance test or assignment completion.'}
+            'note': 'Sample SD describes variation across seeds.'}
 
 
 def write_report(report, output):

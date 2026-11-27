@@ -1,5 +1,3 @@
-"""Numerical and integration checks; no dataset download or formal experiment."""
-
 import io
 from pathlib import Path
 import unittest
@@ -28,8 +26,6 @@ class BlurPoolTests(unittest.TestCase):
 
     def test_numerical_values_match_independent_numpy_reference(self):
         images = np.random.default_rng(4).normal(size=(2, 3, 7, 8))
-        # Compute the local maximum and weighted sums with array slices,
-        # independently of PyTorch's max_pool2d/conv2d implementations.
         dense = np.maximum.reduce([images[..., :-1, :-1], images[..., 1:, :-1],
                                    images[..., :-1, 1:], images[..., 1:, 1:]])
         padded = np.pad(dense, ((0, 0), (0, 0), (1, 1), (1, 1)), mode='reflect')
