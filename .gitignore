@@ -225,3 +225,9 @@ __marimo__/
 
 data/
 __pycache__/
+
+# Ignore model weights
+results/*.pt
+
+# Ignore 1-epoch test results
+results/*_e1_seed*.json
