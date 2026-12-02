@@ -2,7 +2,7 @@ from cw3 import run_experiment
 
 # First batch: MaxPool without augmentation
 POOL = "max"
-AUGMENT = False
+AUGMENT = True
 SEEDS = [0, 1, 2]
 
 for seed in SEEDS:
