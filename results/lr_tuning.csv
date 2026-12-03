@@ -1,0 +1,13 @@
+pool,augment,lr,best_val_acc,final_val_acc
+max,False,0.01,0.8732,0.871
+max,False,0.05,0.8842,0.8822
+max,False,0.1,0.8852,0.884
+max,True,0.01,0.8896,0.887
+max,True,0.05,0.8992,0.8992
+max,True,0.1,0.9052,0.9052
+blur,False,0.01,0.892,0.8902
+blur,False,0.05,0.9064,0.9058
+blur,False,0.1,0.9082,0.9064
+blur,True,0.01,0.8996,0.899
+blur,True,0.05,0.9034,0.902
+blur,True,0.1,0.9072,0.9072
