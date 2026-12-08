@@ -1,11 +1,11 @@
 import copy
-import csv
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import torch
 from torch import nn
@@ -294,32 +294,72 @@ class SummaryAndCLITests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 analysis.summarise_runs(fixtures)
 
-    def test_json_and_csv_keep_missing_values_and_preserve_existing_files(self):
+    def test_checkpoint_reports_require_the_full_test_split(self):
+        fixtures = summary_fixtures()
+        fixtures[0]['kind'] = 'checkpoint_evaluation'
+        with self.assertRaisesRegex(ValueError, 'CIFAR-10 test split'):
+            analysis.summarise_runs(fixtures)
+
+    def test_json_keeps_missing_values_and_preserves_existing_files(self):
         result = report(layer_specs=[analysis.LayerSpec('features', 1, 99, 0.)])
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)/'test.json'
             analysis.write_report(result, output)
             self.assertIsNone(next(row for row in json.loads(output.read_text())['features']
                                    if row['scope'] == 'interior')['relative_l2'])
-            with output.with_name('test_features.csv').open() as handle:
-                rows = list(csv.DictReader(handle))
-            self.assertEqual(next(row for row in rows if row['scope'] == 'interior')['relative_l2'], '')
+            self.assertEqual(list(Path(directory).iterdir()), [output])
             with self.assertRaises(FileExistsError):
                 analysis.write_report(result, output)
 
-    def test_demo_command_runs_end_to_end_without_training_or_dataset(self):
+    def test_study_matches_the_four_conditions_and_summarises_layers(self):
         with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory)/'demo.json'
-            run = subprocess.run([sys.executable, 'b_analysis.py', 'demo', '--padding', 'mean',
-                                  '--ks', '0', '1', '8', '--output', str(output)],
-                                 cwd=Path(__file__).parents[1], capture_output=True, text=True, timeout=45)
-            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-            result = json.loads(output.read_text())
-            self.assertEqual(result['kind'], 'synthetic_demo')
-            self.assertFalse(result['provenance']['trained'])
-            self.assertEqual(result['sample_count'], 4)
-            self.assertTrue(output.with_name('demo_prediction.csv').exists())
-            self.assertTrue(output.with_name('demo_features.csv').exists())
+            root = Path(directory)
+            weights = root / 'weights'
+            weights.mkdir()
+            for fixture in summary_fixtures():
+                settings = {**fixture['settings'], 'lr': 0.1, 'width': 4}
+                pool, seed = settings['pool'], settings['seed']
+                tag = 'aug4' if settings['augment'] else 'noaug'
+                stem = f'valsplit42_{pool}_{tag}_d3_lr0.1_e30_seed{seed}'
+                (root / f'{stem}.json').write_text(json.dumps({'settings': settings}))
+                torch.save(cw3.build_model(pool=pool, seed=seed, width=4).state_dict(), weights / f'{stem}.pt')
+
+            dataset = TensorDataset(torch.randn(2, 3, 32, 32), torch.tensor([0, 1]))
+            output = root / 'analysis.json'
+            with patch.object(analysis, 'CIFAR10_TEST_SIZE', len(dataset)), \
+                    patch('torchvision.datasets.CIFAR10', return_value=dataset) as dataset_class:
+                analysis.main(['study', '--results-dir', str(root), '--checkpoints-dir', str(weights),
+                               '--data-root', str(root), '--device', 'cpu', '--output', str(output)])
+            self.assertFalse(dataset_class.call_args.kwargs['train'])
+            self.assertFalse(dataset_class.call_args.kwargs['download'])
+
+            summary = json.loads(output.read_text())
+            self.assertEqual(summary['sample_count'], len(dataset))
+            self.assertEqual(summary['shift_distances'], [6, 8])
+            self.assertEqual(len(summary['runs']), 12)
+            self.assertTrue(summary['four_conditions_present'])
+            for comparison in summary['paired_comparisons']:
+                self.assertEqual(comparison['seeds'], [0, 1, 2])
+                metrics = comparison['metrics']
+                self.assertIsNone(metrics['feature/features.8/k=6/aligned/relative_l2']['mean'])
+                self.assertEqual(metrics['feature/features.8/k=8/aligned/relative_l2']['n'], 3)
+
+    def test_study_requires_matching_files_before_loading_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(analysis, '_test_loader') as load_data:
+                with self.assertRaisesRegex(FileNotFoundError, 'valsplit42_max_aug4_d3_lr0.1_e30_seed0.pt'):
+                    analysis.analyse_study(directory, directory, directory)
+                load_data.assert_not_called()
+
+    def test_study_rejects_existing_output_before_evaluation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'summary.json'
+            output.write_text('{}')
+            with patch.object(analysis, 'analyse_study') as evaluate:
+                with self.assertRaises(FileExistsError):
+                    analysis.main(['study', '--output', str(output)])
+                evaluate.assert_not_called()
+            self.assertEqual(output.read_text(), '{}')
 
     def test_run_command_does_not_download_missing_test_data_or_write_success(self):
         with tempfile.TemporaryDirectory() as directory:

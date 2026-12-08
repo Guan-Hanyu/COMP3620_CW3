@@ -2,9 +2,10 @@
 
 import argparse
 from contextlib import contextmanager
-import csv
 from dataclasses import asdict, dataclass
 import hashlib
+from io import BytesIO
+from itertools import product
 import json
 import math
 from numbers import Integral
@@ -18,6 +19,7 @@ import cw3
 
 
 DIRECTIONS = (('right', 1, 0), ('left', -1, 0), ('down', 0, 1), ('up', 0, -1))
+CIFAR10_TEST_SIZE = 10_000
 
 
 @dataclass(frozen=True)
@@ -50,7 +52,7 @@ def _integer(value, name, minimum=0):
 def poolnet_layer_specs(model):
     """Derive pre- and post-pooling feature grids for PoolNet."""
     if not isinstance(getattr(model, 'features', None), nn.Sequential):
-        raise ValueError('Expected PoolNet.features; supply explicit LayerSpec values for another model')
+        raise ValueError('Expected PoolNet.features to be an nn.Sequential')
     if not len(model.features) or len(model.features) % 3:
         raise ValueError('The inspected architecture has three modules per block')
     specs, stride, field, shared_field, offset = [], 1, 1, 1, 0.0
@@ -60,11 +62,11 @@ def poolnet_layer_specs(model):
                     and isinstance(unit[0], nn.Conv2d)
                     and isinstance(unit[1], nn.BatchNorm2d)
                     and isinstance(unit[2], nn.ReLU)):
-                raise ValueError('Convolution block changed; supply explicit LayerSpec values')
+                raise ValueError('Unexpected convolution block layout')
             conv = unit[0]
             if not (conv.kernel_size == (3, 3) and conv.stride == (1, 1)
                     and conv.padding == (1, 1) and conv.dilation == (1, 1)):
-                raise ValueError('Convolution geometry changed; supply explicit LayerSpec values')
+                raise ValueError('Unexpected convolution geometry')
             field += 2 * stride
             shared_field += 2 * stride
         specs.append(LayerSpec(f'features.{start + 1}', stride, field, offset, shared_field))
@@ -75,10 +77,10 @@ def poolnet_layer_specs(model):
               and isinstance(down[0], nn.MaxPool2d) and isinstance(down[1], cw3.BlurPool)):
             dense, extra_field, expected_stride = down[0], 2 * stride, 1
         else:
-            raise ValueError('Downsampling changed; supply explicit LayerSpec values')
+            raise ValueError('Unexpected downsampling block')
         if not (dense.kernel_size == 2 and dense.stride == expected_stride
                 and dense.padding == 0 and dense.dilation == 1 and not dense.ceil_mode):
-            raise ValueError('Pooling geometry changed; supply explicit LayerSpec values')
+            raise ValueError('Unexpected pooling geometry')
         field += stride + extra_field
         # Compare both conditions on the same crop using the larger receptive field.
         shared_field += 3 * stride
@@ -345,7 +347,9 @@ def summarise_runs(reports):
         if report.get('schema_version') != 1 or report.get('sample_count', 0) <= 0:
             raise ValueError('Expected a nonempty schema-version-1 analysis report')
         if report.get('kind') == 'synthetic_demo':
-            raise ValueError('Synthetic demos are not experiment evidence')
+            raise ValueError('Invalid report kind')
+        if report.get('kind') == 'checkpoint_evaluation' and report['sample_count'] != CIFAR10_TEST_SIZE:
+            raise ValueError('Checkpoint report does not cover the CIFAR-10 test split')
         settings = report.get('settings')
         required = ('pool', 'augment', 'seed', 'max_shift', 'n_blocks', 'n_epochs', 'lr')
         if not isinstance(settings, dict) or any(key not in settings for key in required):
@@ -415,87 +419,128 @@ def summarise_runs(reports):
                        [('max', False, 0), ('blur', False, 0), ('max', True, extent), ('blur', True, extent)])
                    for extent in augmented_extents)
     return {'schema_version': 1, 'kind': 'seed_summary', 'conditions': summaries,
-            'paired_comparisons': paired, 'four_conditions_present': complete,
-            'note': 'Sample SD describes variation across seeds.'}
+            'paired_comparisons': paired, 'four_conditions_present': complete}
 
 
-def write_report(report, output):
-    """Write strict JSON and long-format CSVs; preserve existing output files."""
+def _output_file(output):
     output = Path(output)
     if output.suffix.lower() != '.json':
         raise ValueError('Output must have a .json extension')
-    tables = {}
-    if 'shifts' in report:
-        tables = {'prediction': report['shifts'], 'features': report['features']}
-    paths = [output, *(output.with_name(output.stem + '_' + name + '.csv') for name in tables)]
-    if any(path.exists() for path in paths):
-        raise FileExistsError('Choose a new output path; an output file already exists')
+    if output.exists():
+        raise FileExistsError(output)
+    return output
+
+
+def write_report(report, output):
+    """Save the analysis as JSON."""
+    output = _output_file(output)
     body = json.dumps(report, indent=2, allow_nan=False, ensure_ascii=False) + '\n'
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(body)
-    for name, rows in tables.items():
-        if rows:
-            with output.with_name(output.stem + '_' + name + '.csv').open('w', newline='') as handle:
-                writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
-                writer.writeheader()
-                writer.writerows(rows)
+    with output.open('x', encoding='utf-8') as handle:
+        handle.write(body)
+
+
+def _test_loader(data_root):
+    from torch.utils.data import DataLoader
+    from torchvision.datasets import CIFAR10
+
+    dataset = CIFAR10(root=data_root, train=False, download=False,
+                      transform=cw3.build_test_transform())
+    if len(dataset) != CIFAR10_TEST_SIZE:
+        raise ValueError(f'Expected {CIFAR10_TEST_SIZE} CIFAR-10 test images, found {len(dataset)}')
+    return DataLoader(dataset, batch_size=128, shuffle=False)
+
+
+def _evaluate_checkpoint(record_bytes, checkpoint, loader, *, device, ks, fill):
+    settings = json.loads(record_bytes)['settings']
+    weight_bytes = checkpoint.read_bytes()
+    model = cw3.build_model(pool=settings['pool'], seed=settings['seed'],
+                            width=settings.get('width', 64), n_blocks=settings['n_blocks']).to(device)
+    model.load_state_dict(torch.load(BytesIO(weight_bytes), map_location=device, weights_only=True))
+    report = analyse_shifts(model, loader, training_shift=settings['max_shift'] if settings['augment'] else 0,
+                            fill=fill, ks=ks, layer_specs=poolnet_layer_specs(model),
+                            settings=settings, kind='checkpoint_evaluation')
+    report['provenance'] = {
+        'checkpoint': checkpoint.name,
+        'checkpoint_sha256': hashlib.sha256(weight_bytes).hexdigest(),
+        'settings_sha256': hashlib.sha256(record_bytes).hexdigest(),
+        'analysis_source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'evaluation_model_source_sha256': hashlib.sha256(Path(cw3.__file__).read_bytes()).hexdigest(),
+        'dataset': 'CIFAR-10 test split',
+    }
+    return report
+
+
+def analyse_study(results_dir, checkpoints_dir, data_root, *, device=cw3.DEVICE):
+    """Compare feature stability at 6 and 8 pixels across the four main conditions."""
+    results_dir, checkpoints_dir = Path(results_dir), Path(checkpoints_dir)
+    inputs = []
+    missing = []
+    for pool, augment, seed in product(('max', 'blur'), (False, True), range(3)):
+        tag = 'aug4' if augment else 'noaug'
+        stem = f'valsplit42_{pool}_{tag}_d3_lr0.1_e30_seed{seed}'
+        record_path = results_dir / f'{stem}.json'
+        checkpoint = checkpoints_dir / f'{stem}.pt'
+        inputs.append((record_path, checkpoint, pool, augment, seed))
+        missing.extend(str(path) for path in (record_path, checkpoint) if not path.is_file())
+    if missing:
+        raise FileNotFoundError('\n'.join(missing))
+
+    runs = []
+    for record_path, checkpoint, pool, augment, seed in inputs:
+        record_bytes = record_path.read_bytes()
+        settings = json.loads(record_bytes)['settings']
+        expected = {'pool': pool, 'augment': augment, 'seed': seed, 'max_shift': 4,
+                    'n_blocks': 3, 'n_epochs': 30, 'lr': 0.1}
+        if any(settings.get(name) != value for name, value in expected.items()):
+            raise ValueError(f'Unexpected training settings in {record_path.name}')
+        runs.append((record_bytes, checkpoint))
+
+    loader = _test_loader(data_root)
+    shifts = (6, 8)
+    reports = [_evaluate_checkpoint(record, checkpoint, loader, device=device, ks=shifts, fill=0.)
+               for record, checkpoint in runs]
+    summary = summarise_runs(reports)
+    summary['sample_count'] = len(loader.dataset)
+    summary['shift_distances'] = list(shifts)
+    summary['runs'] = [{'settings': report['settings'], **report['provenance']} for report in reports]
+    return summary
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
-    for name in ['demo', 'run']:
-        sub = commands.add_parser(name)
-        sub.add_argument('--output', required=True)
-        sub.add_argument('--padding', choices=['mean', 'black'], required=True)
-        sub.add_argument('--ks', nargs='+', type=int, default=list(range(9)))
-        sub.add_argument('--device', default='cpu')
-        sub.add_argument('--max-batches', type=int)
-        if name == 'run':
-            sub.add_argument('--result', required=True)
-            sub.add_argument('--checkpoint', required=True)
-            sub.add_argument('--data-root', required=True)
+    run = commands.add_parser('run')
+    run.add_argument('--output', required=True)
+    run.add_argument('--padding', choices=['mean', 'black'], required=True)
+    run.add_argument('--ks', nargs='+', type=int, default=list(range(9)))
+    run.add_argument('--device', default='cpu')
+    run.add_argument('--result', required=True, type=Path)
+    run.add_argument('--checkpoint', required=True, type=Path)
+    run.add_argument('--data-root', required=True)
+    study = commands.add_parser('study')
+    study.add_argument('--results-dir', default='results')
+    study.add_argument('--checkpoints-dir', default='results')
+    study.add_argument('--data-root', default='data')
+    study.add_argument('--device', default=str(cw3.DEVICE))
+    study.add_argument('--output', required=True)
     summary = commands.add_parser('summarise')
     summary.add_argument('--inputs', nargs='+', required=True)
     summary.add_argument('--output', required=True)
     args = parser.parse_args(argv)
+    output = _output_file(args.output)
     if args.command == 'summarise':
         report = summarise_runs([json.loads(Path(path).read_text()) for path in args.inputs])
+    elif args.command == 'study':
+        report = analyse_study(args.results_dir, args.checkpoints_dir, args.data_root, device=args.device)
     else:
-        from torch.utils.data import DataLoader, TensorDataset
         torch.set_num_threads(2)
-        if args.command == 'demo':
-            settings = {'pool': 'blur', 'augment': False, 'max_shift': 0, 'seed': 0,
-                        'n_blocks': 3, 'width': 4, 'n_epochs': 0, 'lr': None}
-            model = cw3.build_model(pool='blur', seed=0, width=4).to(args.device)
-            images = torch.randn(4, 3, 32, 32)
-            loader = DataLoader(TensorDataset(images, torch.arange(4)), batch_size=2)
-            kind, provenance = 'synthetic_demo', {'trained': False}
-        else:
-            from torchvision import datasets
-            result_path, checkpoint = Path(args.result), Path(args.checkpoint)
-            settings = json.loads(result_path.read_text())['settings']
-            model = cw3.build_model(pool=settings['pool'], seed=settings['seed'],
-                                    width=settings.get('width', 64), n_blocks=settings['n_blocks']).to(args.device)
-            model.load_state_dict(torch.load(checkpoint, map_location=args.device, weights_only=True))
-            dataset = datasets.CIFAR10(root=args.data_root, train=False, download=False,
-                                       transform=cw3.build_test_transform())
-            loader = DataLoader(dataset, batch_size=128, shuffle=False)
-            kind = 'checkpoint_evaluation'
-            provenance = {'checkpoint_sha256': hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
-                          'settings_sha256': hashlib.sha256(result_path.read_bytes()).hexdigest(),
-                          'dataset': 'CIFAR10 official test split; download=False'}
         fill = 0. if args.padding == 'mean' else [-m / s for m, s in zip(cw3.CIFAR10_MEAN, cw3.CIFAR10_STD)]
-        report = analyse_shifts(model, loader, training_shift=settings['max_shift'] if settings['augment'] else 0,
-                                fill=fill, ks=args.ks, layer_specs=poolnet_layer_specs(model),
-                                max_batches=args.max_batches, settings=settings, kind=kind)
-        report['provenance'] = provenance
-        report['provenance']['analysis_source_sha256'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-        report['provenance']['evaluation_model_source_sha256'] = hashlib.sha256(Path(cw3.__file__).read_bytes()).hexdigest()
+        report = _evaluate_checkpoint(args.result.read_bytes(), args.checkpoint, _test_loader(args.data_root),
+                                      device=args.device, ks=args.ks, fill=fill)
         report['protocol']['padding_name'] = args.padding
-        report['limited_batches'] = args.max_batches
-    write_report(report, args.output)
-    print(f'Saved {args.output}')
+    write_report(report, output)
+    print(f'Saved {output}')
 
 
 if __name__ == '__main__':
