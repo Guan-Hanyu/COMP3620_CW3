@@ -1,0 +1,5020 @@
+{
+  "schema_version": 1,
+  "kind": "seed_summary",
+  "conditions": [
+    {
+      "pool": "blur",
+      "augment": false,
+      "training_shift": 0,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "metrics": {
+        "clean_accuracy": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8997999999999999,
+          "sample_sd": 0.003576310948449529,
+          "values": [
+            0.8993,
+            0.8965,
+            0.9036
+          ]
+        },
+        "accuracy/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8134750000000001,
+          "sample_sd": 0.0022592863917618128,
+          "values": [
+            0.81605,
+            0.811825,
+            0.81255
+          ]
+        },
+        "consistency/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8473916666666667,
+          "sample_sd": 0.001328611430529395,
+          "values": [
+            0.8483499999999999,
+            0.84795,
+            0.8458749999999999
+          ]
+        },
+        "accuracy/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.7614333333333333,
+          "sample_sd": 0.004620222757977529,
+          "values": [
+            0.7662,
+            0.761125,
+            0.756975
+          ]
+        },
+        "consistency/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.7898583333333333,
+          "sample_sd": 0.005702649238146553,
+          "values": [
+            0.7942,
+            0.791975,
+            0.7834
+          ]
+        },
+        "feature/features.1/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6607885842323303,
+          "sample_sd": 0.0029479418588317183,
+          "values": [
+            0.6585837209224701,
+            0.6596450651884078,
+            0.664136966586113
+          ]
+        },
+        "feature/features.1/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5739527061780294,
+          "sample_sd": 0.0014279759712845295,
+          "values": [
+            0.5728717266082763,
+            0.5734148974180222,
+            0.5755714945077897
+          ]
+        },
+        "feature/features.1/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0421051248634855,
+          "sample_sd": 0.001987371902986887,
+          "values": [
+            0.042398094369471076,
+            0.043929749882221224,
+            0.03998753033876419
+          ]
+        },
+        "feature/features.1/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.14380396723945935,
+          "sample_sd": 0.003373351542804441,
+          "values": [
+            0.14413541921973227,
+            0.14699935792684554,
+            0.14027712457180022
+          ]
+        },
+        "feature/features.1/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.097189426422119e-08,
+          "sample_sd": 3.002057032219271e-10,
+          "values": [
+            2.1201372146606446e-08,
+            2.1082162857055665e-08,
+            2.0632147789001466e-08
+          ]
+        },
+        "feature/features.1/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.41519075618982315,
+          "sample_sd": 0.0019068465224216092,
+          "values": [
+            0.41369136452674865,
+            0.4173368517279625,
+            0.41454405231475827
+          ]
+        },
+        "feature/features.2/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.4544470049460729,
+          "sample_sd": 0.0010331123445783328,
+          "values": [
+            0.4535640601992607,
+            0.45558319132328035,
+            0.4541937633156776
+          ]
+        },
+        "feature/features.2/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.021217743796606858,
+          "sample_sd": 0.0005983984874648528,
+          "values": [
+            0.02146088898181915,
+            0.021656297139823436,
+            0.020536045268177986
+          ]
+        },
+        "feature/features.2/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.10151082751949628,
+          "sample_sd": 0.001417070429887577,
+          "values": [
+            0.10199265693724155,
+            0.10262415389418603,
+            0.09991567172706127
+          ]
+        },
+        "feature/features.2/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.8598635991414388e-08,
+          "sample_sd": 1.1852122955926772e-10,
+          "values": [
+            1.8708407878875733e-08,
+            1.847296953201294e-08,
+            1.8614530563354494e-08
+          ]
+        },
+        "feature/features.2/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 8.549325390797927e-09,
+          "sample_sd": 5.153604697944736e-11,
+          "values": [
+            8.542257648969098e-09,
+            8.5016879864952e-09,
+            8.604030536929485e-09
+          ]
+        },
+        "feature/features.4/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.7518069639603296,
+          "sample_sd": 0.003505830401929905,
+          "values": [
+            0.7508567945718765,
+            0.7488741562843323,
+            0.7556899410247803
+          ]
+        },
+        "feature/features.4/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6129563353220622,
+          "sample_sd": 0.001566341425698766,
+          "values": [
+            0.612632850074768,
+            0.6115769927978516,
+            0.6146591630935668
+          ]
+        },
+        "feature/features.4/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.1518648660480976,
+          "sample_sd": 0.005217295518866114,
+          "values": [
+            0.15699680099487304,
+            0.15203159052729606,
+            0.14656620662212372
+          ]
+        },
+        "feature/features.4/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.274909440990289,
+          "sample_sd": 0.004766555007748809,
+          "values": [
+            0.2797589389801025,
+            0.27473898203372954,
+            0.27023040195703507
+          ]
+        },
+        "feature/features.4/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.298255761464437e-08,
+          "sample_sd": 1.4065885840395294e-10,
+          "values": [
+            2.301037311553955e-08,
+            2.310723066329956e-08,
+            2.2830069065093994e-08
+          ]
+        },
+        "feature/features.4/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.686084915618873e-07,
+          "sample_sd": 2.79907751138371e-09,
+          "values": [
+            2.6587133222619745e-07,
+            2.7146562891857685e-07,
+            2.6848851354088766e-07
+          ]
+        },
+        "feature/features.5/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5244321068763733,
+          "sample_sd": 0.005790533371009525,
+          "values": [
+            0.5231543864488601,
+            0.5307547905921935,
+            0.5193871435880661
+          ]
+        },
+        "feature/features.5/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5123758531729381,
+          "sample_sd": 0.002742274300640348,
+          "values": [
+            0.5117016316652299,
+            0.5153923551559448,
+            0.5100335726976395
+          ]
+        },
+        "feature/features.5/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.41875333360433575,
+          "sample_sd": 0.008419896947139363,
+          "values": [
+            0.40916207942962646,
+            0.4249275640130043,
+            0.42217035737037656
+          ]
+        },
+        "feature/features.7/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.4585117260535558,
+          "sample_sd": 0.004601270808767164,
+          "values": [
+            0.4532637694954872,
+            0.461853971016407,
+            0.4604174376487732
+          ]
+        },
+        "feature/features.7/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.20509367359280586,
+          "sample_sd": 0.004020120250831194,
+          "values": [
+            0.20048144110441207,
+            0.2078545979678631,
+            0.20694498170614242
+          ]
+        },
+        "feature/features.8/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.32371311356226606,
+          "sample_sd": 0.0030923971527250424,
+          "values": [
+            0.32015997092723847,
+            0.32579677315950395,
+            0.3251825966000557
+          ]
+        },
+        "feature/features.8/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.1/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6779071358283361,
+          "sample_sd": 0.002856904996120236,
+          "values": [
+            0.6757820923328399,
+            0.6767844690799714,
+            0.681154846072197
+          ]
+        },
+        "feature/features.1/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.581729997086525,
+          "sample_sd": 0.0013905895796461811,
+          "values": [
+            0.5806958702325821,
+            0.5811832580804825,
+            0.5833108629465102
+          ]
+        },
+        "feature/features.1/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.045448264974355695,
+          "sample_sd": 0.0021409746201986562,
+          "values": [
+            0.04577980721443892,
+            0.04740412816107273,
+            0.04316085954755544
+          ]
+        },
+        "feature/features.1/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.14952396954099337,
+          "sample_sd": 0.003500930476453499,
+          "values": [
+            0.14990270980000497,
+            0.15282013108730316,
+            0.145849067735672
+          ]
+        },
+        "feature/features.1/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.090285221735636e-08,
+          "sample_sd": 2.604991206507661e-10,
+          "values": [
+            2.1080672740936277e-08,
+            2.102404832839966e-08,
+            2.060383558273315e-08
+          ]
+        },
+        "feature/features.1/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.44728916208744046,
+          "sample_sd": 0.0021279694231240522,
+          "values": [
+            0.4457076510310173,
+            0.44970852774381637,
+            0.4464513074874878
+          ]
+        },
+        "feature/features.2/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.47251096140940985,
+          "sample_sd": 0.0010916138080791205,
+          "values": [
+            0.4716138250112534,
+            0.47372632842063905,
+            0.47219273079633717
+          ]
+        },
+        "feature/features.2/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.022747988830010096,
+          "sample_sd": 0.0006561667835700484,
+          "values": [
+            0.023005408549308777,
+            0.023236414420604708,
+            0.022002143520116806
+          ]
+        },
+        "feature/features.2/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.1053109422236681,
+          "sample_sd": 0.001498376964918968,
+          "values": [
+            0.10581638040840627,
+            0.10649123838245869,
+            0.10362520788013935
+          ]
+        },
+        "feature/features.2/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.85355544090271e-08,
+          "sample_sd": 2.9287890215682887e-10,
+          "values": [
+            1.8543004989624023e-08,
+            1.823902130126953e-08,
+            1.8824636936187745e-08
+          ]
+        },
+        "feature/features.2/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.4/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.750596076130867,
+          "sample_sd": 0.005632429025705385,
+          "values": [
+            0.750928162574768,
+            0.7448049510717392,
+            0.7560551147460937
+          ]
+        },
+        "feature/features.4/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6123926210482915,
+          "sample_sd": 0.0024054943891214796,
+          "values": [
+            0.6125941560745239,
+            0.6098926993131637,
+            0.6146910077571869
+          ]
+        },
+        "feature/features.4/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.165201870795091,
+          "sample_sd": 0.005533978847867203,
+          "values": [
+            0.17055965604186057,
+            0.1655388569533825,
+            0.1595070993900299
+          ]
+        },
+        "feature/features.4/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.286853163421154,
+          "sample_sd": 0.004842904316348675,
+          "values": [
+            0.2917175719499588,
+            0.28680986465215685,
+            0.2820320536613464
+          ]
+        },
+        "feature/features.4/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.9040207068125408e-08,
+          "sample_sd": 2.5332996637609854e-10,
+          "values": [
+            1.93178653717041e-08,
+            1.8821656703948976e-08,
+            1.8981099128723145e-08
+          ]
+        },
+        "feature/features.4/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.5/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5735286693493525,
+          "sample_sd": 0.004363785419250162,
+          "values": [
+            0.5720600250244141,
+            0.5784373101472855,
+            0.570088672876358
+          ]
+        },
+        "feature/features.5/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5353921655575434,
+          "sample_sd": 0.002010091163370006,
+          "values": [
+            0.5346851011276246,
+            0.5376602503061294,
+            0.5338311452388763
+          ]
+        },
+        "feature/features.5/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.10524677738348642,
+          "sample_sd": 0.0040987210185199656,
+          "values": [
+            0.1092924013376236,
+            0.10535098423659801,
+            0.10109694657623768
+          ]
+        },
+        "feature/features.5/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2294956811606884,
+          "sample_sd": 0.004568457545626622,
+          "values": [
+            0.23415256303548812,
+            0.22931337459683418,
+            0.2250211058497429
+          ]
+        },
+        "feature/features.5/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5215511491179466,
+          "sample_sd": 0.008225252736663986,
+          "values": [
+            0.5120704334378243,
+            0.526783243906498,
+            0.5257997700095176
+          ]
+        },
+        "feature/features.7/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5137445143858591,
+          "sample_sd": 0.003735247246030117,
+          "values": [
+            0.5094422234416007,
+            0.5161598405957222,
+            0.5156314791202545
+          ]
+        },
+        "feature/features.7/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2135718273659547,
+          "sample_sd": 0.0008897372096404106,
+          "values": [
+            0.21337034894227982,
+            0.21280010618567466,
+            0.21454502696990965
+          ]
+        },
+        "feature/features.7/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.3264591722091039,
+          "sample_sd": 0.0005093786224774224,
+          "values": [
+            0.32655347378253935,
+            0.325909232211113,
+            0.32691481063365935
+          ]
+        },
+        "feature/features.7/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2820523368875186,
+          "sample_sd": 0.004403024786455748,
+          "values": [
+            0.27715556157827376,
+            0.2833163171172142,
+            0.2856851319670677
+          ]
+        },
+        "feature/features.8/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.3819910168886185,
+          "sample_sd": 0.0024699858934133403,
+          "values": [
+            0.3792700445890427,
+            0.3826111905217171,
+            0.38409181555509564
+          ]
+        },
+        "feature/features.8/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.10808803505102793,
+          "sample_sd": 0.0007049900437787524,
+          "values": [
+            0.10728199856877327,
+            0.1083923625946045,
+            0.10858974398970604
+          ]
+        },
+        "feature/features.8/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.23333449268937112,
+          "sample_sd": 0.0005026320649886547,
+          "values": [
+            0.232758206063509,
+            0.23368229575753213,
+            0.23356297624707223
+          ]
+        },
+        "feature/features.8/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        }
+      }
+    },
+    {
+      "pool": "blur",
+      "augment": true,
+      "training_shift": 4,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "metrics": {
+        "clean_accuracy": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.9039666666666667,
+          "sample_sd": 0.0012423096769056063,
+          "values": [
+            0.9033,
+            0.9032,
+            0.9054
+          ]
+        },
+        "accuracy/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8456583333333333,
+          "sample_sd": 0.004760142679934409,
+          "values": [
+            0.8406,
+            0.85005,
+            0.846325
+          ]
+        },
+        "consistency/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8867083333333333,
+          "sample_sd": 0.004527784594405175,
+          "values": [
+            0.882275,
+            0.8913249999999999,
+            0.886525
+          ]
+        },
+        "accuracy/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8082666666666667,
+          "sample_sd": 0.0050518148554091775,
+          "values": [
+            0.8028500000000001,
+            0.81285,
+            0.8091
+          ]
+        },
+        "consistency/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8431916666666667,
+          "sample_sd": 0.004299733518874562,
+          "values": [
+            0.839375,
+            0.84785,
+            0.8423499999999999
+          ]
+        },
+        "feature/features.1/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6676337726275127,
+          "sample_sd": 0.00768817823432036,
+          "values": [
+            0.6622861415863037,
+            0.6764443801641464,
+            0.6641707961320877
+          ]
+        },
+        "feature/features.1/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5767778174638748,
+          "sample_sd": 0.0034493935645049626,
+          "values": [
+            0.5744219775438308,
+            0.5807370733737945,
+            0.575174401473999
+          ]
+        },
+        "feature/features.1/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.03888263745655616,
+          "sample_sd": 0.0009131111085668539,
+          "values": [
+            0.03944692121148109,
+            0.03937183193862438,
+            0.03782915921956301
+          ]
+        },
+        "feature/features.1/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.1380243595401446,
+          "sample_sd": 0.0017277771148351431,
+          "values": [
+            0.13909825518131258,
+            0.13894352808594704,
+            0.1360312953531742
+          ]
+        },
+        "feature/features.1/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.153863509496053e-08,
+          "sample_sd": 7.874151076903441e-11,
+          "values": [
+            2.1605193614959716e-08,
+            2.155900001525879e-08,
+            2.1451711654663086e-08
+          ]
+        },
+        "feature/features.1/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.4345560514688492,
+          "sample_sd": 0.004437524795919909,
+          "values": [
+            0.430850638794899,
+            0.4394737315416336,
+            0.43334378407001495
+          ]
+        },
+        "feature/features.2/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.4649425481438637,
+          "sample_sd": 0.002392630901483798,
+          "values": [
+            0.46295574364662173,
+            0.4675985202550888,
+            0.46427338052988054
+          ]
+        },
+        "feature/features.2/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0194610358496507,
+          "sample_sd": 0.0005121655654801402,
+          "values": [
+            0.01981144819408655,
+            0.019698409315943716,
+            0.018873250038921832
+          ]
+        },
+        "feature/features.2/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.09720160390337308,
+          "sample_sd": 0.0013082909157023559,
+          "values": [
+            0.09802450647354126,
+            0.09788730741143227,
+            0.09569299782514572
+          ]
+        },
+        "feature/features.2/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.8746654192606608e-08,
+          "sample_sd": 1.4084816346933819e-10,
+          "values": [
+            1.8586218357086183e-08,
+            1.8803775310516358e-08,
+            1.8849968910217287e-08
+          ]
+        },
+        "feature/features.2/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 8.579379509162285e-09,
+          "sample_sd": 4.044890518702323e-11,
+          "values": [
+            8.623819822872747e-09,
+            8.569605549269e-09,
+            8.544713155345107e-09
+          ]
+        },
+        "feature/features.4/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.7602012168725332,
+          "sample_sd": 0.002632136860834312,
+          "values": [
+            0.7626886731863022,
+            0.7604699586391449,
+            0.7574450187921524
+          ]
+        },
+        "feature/features.4/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6160420668204626,
+          "sample_sd": 0.0010794650870063118,
+          "values": [
+            0.6170917363643647,
+            0.6160993748664856,
+            0.6149350892305374
+          ]
+        },
+        "feature/features.4/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.11491311781406403,
+          "sample_sd": 0.0008066647352461659,
+          "values": [
+            0.11421463387012482,
+            0.11472869497537613,
+            0.11579602459669114
+          ]
+        },
+        "feature/features.4/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2387831701159477,
+          "sample_sd": 0.0007393823951945926,
+          "values": [
+            0.23820501312613487,
+            0.23852820155620574,
+            0.23961629566550255
+          ]
+        },
+        "feature/features.4/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.2796789805094402e-08,
+          "sample_sd": 2.401461324689857e-10,
+          "values": [
+            2.3059546947479246e-08,
+            2.2742152214050293e-08,
+            2.2588670253753662e-08
+          ]
+        },
+        "feature/features.4/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.55372517832105e-07,
+          "sample_sd": 2.710797590417911e-09,
+          "values": [
+            2.5765218099422785e-07,
+            2.523750599493724e-07,
+            2.5609031255271476e-07
+          ]
+        },
+        "feature/features.5/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5456266030391057,
+          "sample_sd": 0.00047857865231079274,
+          "values": [
+            0.5461505111694336,
+            0.5455168913125992,
+            0.5452124066352844
+          ]
+        },
+        "feature/features.5/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5223276795148849,
+          "sample_sd": 0.00021090535365491452,
+          "values": [
+            0.5225520364284515,
+            0.5221334702730178,
+            0.5222975318431855
+          ]
+        },
+        "feature/features.5/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.38861880821386974,
+          "sample_sd": 0.005679966241744234,
+          "values": [
+            0.38206133099794387,
+            0.39200541678667067,
+            0.3917896768569946
+          ]
+        },
+        "feature/features.7/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.4410787423451742,
+          "sample_sd": 0.003251601523534112,
+          "values": [
+            0.43732547869682314,
+            0.44304296102523805,
+            0.4428677873134613
+          ]
+        },
+        "feature/features.7/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.18959481993913652,
+          "sample_sd": 0.0006040311977757435,
+          "values": [
+            0.18892864624857902,
+            0.18974898459911346,
+            0.19010682896971703
+          ]
+        },
+        "feature/features.8/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.31034888890186946,
+          "sample_sd": 0.000611929663253922,
+          "values": [
+            0.30964781222343446,
+            0.3106230955243111,
+            0.31077575895786286
+          ]
+        },
+        "feature/features.8/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.1/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6852698654651642,
+          "sample_sd": 0.007969588589976493,
+          "values": [
+            0.6797632309913635,
+            0.6944084841728211,
+            0.681637881231308
+          ]
+        },
+        "feature/features.1/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5847789710998536,
+          "sample_sd": 0.0035459873920086578,
+          "values": [
+            0.5823712124586106,
+            0.588850959610939,
+            0.583114741230011
+          ]
+        },
+        "feature/features.1/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.04209926704963048,
+          "sample_sd": 0.000977546531159797,
+          "values": [
+            0.04272361646592617,
+            0.0426014866411686,
+            0.040972698041796686
+          ]
+        },
+        "feature/features.1/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.14372673635482788,
+          "sample_sd": 0.001766876273353926,
+          "values": [
+            0.14485455391407012,
+            0.14463519724011423,
+            0.1416904579102993
+          ]
+        },
+        "feature/features.1/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.1025041739145915e-08,
+          "sample_sd": 1.8722366699257942e-10,
+          "values": [
+            2.100318670272827e-08,
+            2.084970474243164e-08,
+            2.122223377227783e-08
+          ]
+        },
+        "feature/features.1/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.468385298426946,
+          "sample_sd": 0.0045552210917731905,
+          "values": [
+            0.46498386671543124,
+            0.47356059856414795,
+            0.4666114300012588
+          ]
+        },
+        "feature/features.2/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.48356197530825934,
+          "sample_sd": 0.002389706968869269,
+          "values": [
+            0.4818009234905243,
+            0.4862822625517845,
+            0.48260273988246916
+          ]
+        },
+        "feature/features.2/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.020936156364281974,
+          "sample_sd": 0.0005247952309058825,
+          "values": [
+            0.021289789129793645,
+            0.021185506539046765,
+            0.020333173424005507
+          ]
+        },
+        "feature/features.2/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.10099772834281126,
+          "sample_sd": 0.001283086612190712,
+          "values": [
+            0.10178558520674705,
+            0.10169043343961238,
+            0.09951716638207436
+          ]
+        },
+        "feature/features.2/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.847545305887858e-08,
+          "sample_sd": 3.5222365311318587e-10,
+          "values": [
+            1.8621981143951417e-08,
+            1.8730759620666506e-08,
+            1.807361841201782e-08
+          ]
+        },
+        "feature/features.2/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.4/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.7596904141585032,
+          "sample_sd": 0.0038956053871806425,
+          "values": [
+            0.763397840642929,
+            0.7600428248882294,
+            0.7556305769443512
+          ]
+        },
+        "feature/features.4/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6158593330462774,
+          "sample_sd": 0.0016173055896129634,
+          "values": [
+            0.6174382677078247,
+            0.6159335215330124,
+            0.614206209897995
+          ]
+        },
+        "feature/features.4/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.1253557133177916,
+          "sample_sd": 0.0008636280483332027,
+          "values": [
+            0.12456091799438,
+            0.12523149934113026,
+            0.1262747226178646
+          ]
+        },
+        "feature/features.4/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.24949815692702929,
+          "sample_sd": 0.0007658824933462852,
+          "values": [
+            0.24884314519166945,
+            0.24931107974648475,
+            0.2503402458429337
+          ]
+        },
+        "feature/features.4/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.849631468454997e-08,
+          "sample_sd": 2.8910300913085334e-10,
+          "values": [
+            1.818239688873291e-08,
+            1.875162124633789e-08,
+            1.8554925918579103e-08
+          ]
+        },
+        "feature/features.4/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.5/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.60576948548158,
+          "sample_sd": 0.0016355894645660278,
+          "values": [
+            0.606427729010582,
+            0.6069733964920043,
+            0.603907330942154
+          ]
+        },
+        "feature/features.5/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5501395192623139,
+          "sample_sd": 0.0006641413101461008,
+          "values": [
+            0.5504320098400115,
+            0.5506072125911713,
+            0.5493793353557587
+          ]
+        },
+        "feature/features.5/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.07409325225651264,
+          "sample_sd": 0.0007925788285618474,
+          "values": [
+            0.07468040118217469,
+            0.07319171126186848,
+            0.07440764432549477
+          ]
+        },
+        "feature/features.5/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.1921246117492517,
+          "sample_sd": 0.00105366512128654,
+          "values": [
+            0.19291723306775094,
+            0.19092891146540641,
+            0.1925276907145977
+          ]
+        },
+        "feature/features.5/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.4998251580953598,
+          "sample_sd": 0.005308970246359249,
+          "values": [
+            0.4936985454440117,
+            0.5030718441963196,
+            0.5027050846457481
+          ]
+        },
+        "feature/features.7/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5019584468563397,
+          "sample_sd": 0.0025902544154522145,
+          "values": [
+            0.49897145423889155,
+            0.5035854507088662,
+            0.5033184356212616
+          ]
+        },
+        "feature/features.7/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.14328535964687666,
+          "sample_sd": 0.000896379575579653,
+          "values": [
+            0.14266473659873008,
+            0.1428783033311367,
+            0.14431303901076317
+          ]
+        },
+        "feature/features.7/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2671115040461223,
+          "sample_sd": 0.0009348554299586323,
+          "values": [
+            0.2664918210268021,
+            0.26665587224364284,
+            0.26818681886792184
+          ]
+        },
+        "feature/features.7/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2683693568567435,
+          "sample_sd": 0.0008135396763042454,
+          "values": [
+            0.2674299784481525,
+            0.26883425450325016,
+            0.2688438376188278
+          ]
+        },
+        "feature/features.8/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.3711802351315816,
+          "sample_sd": 0.0005382566782874923,
+          "values": [
+            0.37056240174770355,
+            0.37154773240089417,
+            0.37143057124614715
+          ]
+        },
+        "feature/features.8/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.07553786704937616,
+          "sample_sd": 0.0002591787965561761,
+          "values": [
+            0.07557632655799389,
+            0.07526160753369332,
+            0.0757756670564413
+          ]
+        },
+        "feature/features.8/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.19441805759469669,
+          "sample_sd": 0.00029846183300578764,
+          "values": [
+            0.19435727328062058,
+            0.1941546668112278,
+            0.19474223269224167
+          ]
+        },
+        "feature/features.8/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        }
+      }
+    },
+    {
+      "pool": "max",
+      "augment": false,
+      "training_shift": 0,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "metrics": {
+        "clean_accuracy": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8849666666666667,
+          "sample_sd": 0.0012013880860626519,
+          "values": [
+            0.8862,
+            0.8838,
+            0.8849
+          ]
+        },
+        "accuracy/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.78905,
+          "sample_sd": 0.004987233702163983,
+          "values": [
+            0.7859,
+            0.7948000000000001,
+            0.78645
+          ]
+        },
+        "consistency/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8215083333333333,
+          "sample_sd": 0.003564611947089528,
+          "values": [
+            0.819075,
+            0.8256,
+            0.81985
+          ]
+        },
+        "accuracy/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.7425333333333334,
+          "sample_sd": 0.0015516791979443816,
+          "values": [
+            0.744125,
+            0.74245,
+            0.741025
+          ]
+        },
+        "consistency/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.7747,
+          "sample_sd": 0.002448085987051929,
+          "values": [
+            0.777525,
+            0.773375,
+            0.7732
+          ]
+        },
+        "feature/features.1/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.678453462934494,
+          "sample_sd": 0.013060844676771342,
+          "values": [
+            0.6644789362192154,
+            0.6903519497632981,
+            0.6805295028209686
+          ]
+        },
+        "feature/features.1/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5817355647404988,
+          "sample_sd": 0.005693920942866995,
+          "values": [
+            0.5756347729682922,
+            0.5869086924791336,
+            0.5826632287740707
+          ]
+        },
+        "feature/features.1/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.038325878120958806,
+          "sample_sd": 0.001838569473761279,
+          "values": [
+            0.040448702634871006,
+            0.03724101864248514,
+            0.03728791308552026
+          ]
+        },
+        "feature/features.1/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.1369780205587546,
+          "sample_sd": 0.003406504851116216,
+          "values": [
+            0.14090785644054413,
+            0.13486624296605587,
+            0.1351599622696638
+          ]
+        },
+        "feature/features.1/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.192060152689616e-08,
+          "sample_sd": 7.830320357854413e-11,
+          "values": [
+            2.1860003471374513e-08,
+            2.1892786026000977e-08,
+            2.2009015083312986e-08
+          ]
+        },
+        "feature/features.1/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5226898282051087,
+          "sample_sd": 0.010980657055052504,
+          "values": [
+            0.5115893525123596,
+            0.5335466100215912,
+            0.5229335220813751
+          ]
+        },
+        "feature/features.2/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5105722954352697,
+          "sample_sd": 0.005410554975342352,
+          "values": [
+            0.5050823057889938,
+            0.5158997533082962,
+            0.510734827208519
+          ]
+        },
+        "feature/features.2/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.028037326070666314,
+          "sample_sd": 0.001819908889933583,
+          "values": [
+            0.03012860882729292,
+            0.026812881192564964,
+            0.027170488192141056
+          ]
+        },
+        "feature/features.2/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.11690196652611097,
+          "sample_sd": 0.003894766663564959,
+          "values": [
+            0.12136479594409466,
+            0.11418933195769787,
+            0.11515177167654037
+          ]
+        },
+        "feature/features.2/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.8191337585449217e-08,
+          "sample_sd": 2.2228217537157072e-10,
+          "values": [
+            1.793503761291504e-08,
+            1.8331408500671386e-08,
+            1.830756664276123e-08
+          ]
+        },
+        "feature/features.2/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.4/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.7273653242190679,
+          "sample_sd": 0.006546849136062064,
+          "values": [
+            0.7315233112096786,
+            0.7198187360286712,
+            0.7307539254188538
+          ]
+        },
+        "feature/features.4/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6030010327577591,
+          "sample_sd": 0.0026492242672007623,
+          "values": [
+            0.604666669011116,
+            0.5999461365222931,
+            0.6043902927398682
+          ]
+        },
+        "feature/features.4/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.14413537619511288,
+          "sample_sd": 0.002816079193791649,
+          "values": [
+            0.14246626199483872,
+            0.1473867173910141,
+            0.14255314919948578
+          ]
+        },
+        "feature/features.4/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.26761237478653593,
+          "sample_sd": 0.002669185061875025,
+          "values": [
+            0.26614910781383516,
+            0.27069319669008257,
+            0.26599481985569
+          ]
+        },
+        "feature/features.4/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.298752466837565e-08,
+          "sample_sd": 8.495404527594138e-11,
+          "values": [
+            2.3071467876434326e-08,
+            2.2989511489868163e-08,
+            2.2901594638824462e-08
+          ]
+        },
+        "feature/features.4/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.656051297587207e-07,
+          "sample_sd": 2.6900476234328094e-09,
+          "values": [
+            2.625074419142948e-07,
+            2.67352980540636e-07,
+            2.669549668212312e-07
+          ]
+        },
+        "feature/features.5/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6194811997969946,
+          "sample_sd": 0.0025517956124964944,
+          "values": [
+            0.6199750787258148,
+            0.6167185648918152,
+            0.6217499557733536
+          ]
+        },
+        "feature/features.5/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5564406284888586,
+          "sample_sd": 0.0011175414040862385,
+          "values": [
+            0.5566019241809845,
+            0.5552512035846711,
+            0.5574687577009201
+          ]
+        },
+        "feature/features.5/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.4266759521285693,
+          "sample_sd": 0.0028629575768678427,
+          "values": [
+            0.4296060865521431,
+            0.4265365018606186,
+            0.4238852679729461
+          ]
+        },
+        "feature/features.7/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.46319690978527067,
+          "sample_sd": 0.0016043999240368853,
+          "values": [
+            0.46489401973485944,
+            0.46299175397157666,
+            0.4617049556493759
+          ]
+        },
+        "feature/features.7/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.29700840605894724,
+          "sample_sd": 0.001737910875601538,
+          "values": [
+            0.2989999726653099,
+            0.2957991255640984,
+            0.2962261199474335
+          ]
+        },
+        "feature/features.8/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.3877423508524895,
+          "sample_sd": 0.0012894208801736498,
+          "values": [
+            0.38920373952388765,
+            0.3867649510860443,
+            0.3872583619475365
+          ]
+        },
+        "feature/features.8/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.1/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6974004374186198,
+          "sample_sd": 0.013732396097182402,
+          "values": [
+            0.6830399273395539,
+            0.7104039660453797,
+            0.6987574188709259
+          ]
+        },
+        "feature/features.1/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.590223146311442,
+          "sample_sd": 0.0059038249051256535,
+          "values": [
+            0.5840399005174637,
+            0.5958008810520172,
+            0.5908286573648452
+          ]
+        },
+        "feature/features.1/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.041489312831064065,
+          "sample_sd": 0.0019580243730260146,
+          "values": [
+            0.043750243102014065,
+            0.04036112317144871,
+            0.04035657221972942
+          ]
+        },
+        "feature/features.1/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.14263302344878515,
+          "sample_sd": 0.003475372632789045,
+          "values": [
+            0.1466438695669174,
+            0.14051336379647256,
+            0.14074183698296547
+          ]
+        },
+        "feature/features.1/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.175470193227132e-08,
+          "sample_sd": 8.873805181163661e-11,
+          "values": [
+            2.1849572658538817e-08,
+            2.1673738956451415e-08,
+            2.174079418182373e-08
+          ]
+        },
+        "feature/features.1/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5493464060862859,
+          "sample_sd": 0.011826749391038371,
+          "values": [
+            0.5376887378454208,
+            0.5613352791309356,
+            0.5490152012825013
+          ]
+        },
+        "feature/features.2/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5240368213097254,
+          "sample_sd": 0.005684118589140085,
+          "values": [
+            0.5184108266115188,
+            0.5297773332834244,
+            0.5239223040342331
+          ]
+        },
+        "feature/features.2/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.030332064327100915,
+          "sample_sd": 0.0019562067868651644,
+          "values": [
+            0.03258241013288498,
+            0.02903747239112854,
+            0.02937631045728922
+          ]
+        },
+        "feature/features.2/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.12172991481522719,
+          "sample_sd": 0.004014715353887181,
+          "values": [
+            0.12633510630726813,
+            0.11896677823066712,
+            0.11988785990774631
+          ]
+        },
+        "feature/features.2/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.863737901051839e-08,
+          "sample_sd": 1.9771619267458835e-10,
+          "values": [
+            1.8420815467834472e-08,
+            1.8683075904846192e-08,
+            1.880824565887451e-08
+          ]
+        },
+        "feature/features.2/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.4/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.7263444643735886,
+          "sample_sd": 0.005857320870000925,
+          "values": [
+            0.7307881366729736,
+            0.7197069130897522,
+            0.7285383433580399
+          ]
+        },
+        "feature/features.4/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.602404523897171,
+          "sample_sd": 0.0024084240968539616,
+          "values": [
+            0.6042273408174514,
+            0.5996741842985153,
+            0.6033120465755463
+          ]
+        },
+        "feature/features.4/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.1569568145553271,
+          "sample_sd": 0.0030065120825795563,
+          "values": [
+            0.1551977781891823,
+            0.1604283316195011,
+            0.1552443338572979
+          ]
+        },
+        "feature/features.4/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.27935246604283653,
+          "sample_sd": 0.0027269471090575342,
+          "values": [
+            0.2778560289144516,
+            0.2825000069022179,
+            0.27770136231184006
+          ]
+        },
+        "feature/features.4/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.7821788787841796e-08,
+          "sample_sd": 7.508470229711649e-11,
+          "values": [
+            1.7772614955902098e-08,
+            1.7784535884857178e-08,
+            1.7908215522766113e-08
+          ]
+        },
+        "feature/features.4/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.5/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6301562294085821,
+          "sample_sd": 0.001991339700645405,
+          "values": [
+            0.63123212993145,
+            0.6278583750724793,
+            0.631378183221817
+          ]
+        },
+        "feature/features.5/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5611372088591258,
+          "sample_sd": 0.0008738296357949193,
+          "values": [
+            0.5615791935682297,
+            0.5601306814193725,
+            0.5617017515897751
+          ]
+        },
+        "feature/features.5/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.12008200727701186,
+          "sample_sd": 0.0032051772749387415,
+          "values": [
+            0.11777256782650947,
+            0.12374132845401764,
+            0.1187321255505085
+          ]
+        },
+        "feature/features.5/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2443939469953378,
+          "sample_sd": 0.0032945702106223656,
+          "values": [
+            0.24211457859277724,
+            0.2481713485121727,
+            0.24289591388106346
+          ]
+        },
+        "feature/features.5/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5135585024515787,
+          "sample_sd": 0.0009951575753987891,
+          "values": [
+            0.5142164280176162,
+            0.5140454373717308,
+            0.5124136419653893
+          ]
+        },
+        "feature/features.7/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5096435428341229,
+          "sample_sd": 0.0006082819938082126,
+          "values": [
+            0.510262939286232,
+            0.5096206686139106,
+            0.5090470206022263
+          ]
+        },
+        "feature/features.7/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.21717218112945558,
+          "sample_sd": 0.00401230981423907,
+          "values": [
+            0.21269401582479477,
+            0.21838259635567664,
+            0.2204399312078953
+          ]
+        },
+        "feature/features.7/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.32873381619850794,
+          "sample_sd": 0.0028796523191021214,
+          "values": [
+            0.32555282899141313,
+            0.3294856276392937,
+            0.331162991964817
+          ]
+        },
+        "feature/features.7/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.3703753303249677,
+          "sample_sd": 0.00040083662532831735,
+          "values": [
+            0.3701825663685799,
+            0.37010729284286503,
+            0.37083613176345825
+          ]
+        },
+        "feature/features.8/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.4344623100598653,
+          "sample_sd": 0.0004286446643810252,
+          "values": [
+            0.43475418004989624,
+            0.43397018843889235,
+            0.4346625616908073
+          ]
+        },
+        "feature/features.8/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.14207930973966917,
+          "sample_sd": 0.0022192335856316262,
+          "values": [
+            0.13953670588731765,
+            0.14307425692081452,
+            0.14362696641087533
+          ]
+        },
+        "feature/features.8/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2669160668214162,
+          "sample_sd": 0.0018456320646330578,
+          "values": [
+            0.2648204766392708,
+            0.2676281029820442,
+            0.2682996208429337
+          ]
+        },
+        "feature/features.8/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        }
+      }
+    },
+    {
+      "pool": "max",
+      "augment": true,
+      "training_shift": 4,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "metrics": {
+        "clean_accuracy": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8975333333333334,
+          "sample_sd": 0.0023755701070129046,
+          "values": [
+            0.8991,
+            0.8948,
+            0.8987
+          ]
+        },
+        "accuracy/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8452416666666667,
+          "sample_sd": 0.0009751068317540085,
+          "values": [
+            0.846225,
+            0.845225,
+            0.844275
+          ]
+        },
+        "consistency/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8811666666666667,
+          "sample_sd": 0.002969462633766099,
+          "values": [
+            0.882625,
+            0.8831249999999999,
+            0.87775
+          ]
+        },
+        "accuracy/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8088166666666666,
+          "sample_sd": 0.006201024780899813,
+          "values": [
+            0.815775,
+            0.8068,
+            0.803875
+          ]
+        },
+        "consistency/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.8453916666666667,
+          "sample_sd": 0.006967304595992158,
+          "values": [
+            0.852625,
+            0.844825,
+            0.8387249999999999
+          ]
+        },
+        "feature/features.1/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6596726645708084,
+          "sample_sd": 0.004875616460545982,
+          "values": [
+            0.6590004740476608,
+            0.6648494990110397,
+            0.6551680206537247
+          ]
+        },
+        "feature/features.1/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.573105547730128,
+          "sample_sd": 0.0021823862299935395,
+          "values": [
+            0.5728031481027603,
+            0.5754233636856079,
+            0.5710901314020157
+          ]
+        },
+        "feature/features.1/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.03511008829424779,
+          "sample_sd": 0.0008643396316990521,
+          "values": [
+            0.03475848323404789,
+            0.034476963503658774,
+            0.0360948181450367
+          ]
+        },
+        "feature/features.1/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.13096911680698395,
+          "sample_sd": 0.0015812945117961899,
+          "values": [
+            0.13036346268057825,
+            0.12978017323017121,
+            0.1327637145102024
+          ]
+        },
+        "feature/features.1/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.1501382191975912e-08,
+          "sample_sd": 3.657114532431058e-11,
+          "values": [
+            2.1503865718841553e-08,
+            2.1463632583618163e-08,
+            2.1536648273468018e-08
+          ]
+        },
+        "feature/features.1/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5269815863847732,
+          "sample_sd": 0.006678850506251331,
+          "values": [
+            0.5260699605941772,
+            0.5340694236993789,
+            0.5208053748607635
+          ]
+        },
+        "feature/features.2/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5125021279493968,
+          "sample_sd": 0.003246404866671481,
+          "values": [
+            0.5120746616125107,
+            0.515941089630127,
+            0.5094906326055526
+          ]
+        },
+        "feature/features.2/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.02570133780837059,
+          "sample_sd": 0.0005266756723339062,
+          "values": [
+            0.0256248003333807,
+            0.025217118483781817,
+            0.026262094607949257
+          ]
+        },
+        "feature/features.2/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.11179780643085638,
+          "sample_sd": 0.0011545844656909714,
+          "values": [
+            0.11162353909313678,
+            0.11074026177823543,
+            0.11302961842119694
+          ]
+        },
+        "feature/features.2/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.8112858136494955e-08,
+          "sample_sd": 2.0691341286702155e-10,
+          "values": [
+            1.8349289894104005e-08,
+            1.7964839935302734e-08,
+            1.8024444580078125e-08
+          ]
+        },
+        "feature/features.2/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.4/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.7801635237852732,
+          "sample_sd": 0.0001463608490883053,
+          "values": [
+            0.7800032537698746,
+            0.7802900984287262,
+            0.780197219157219
+          ]
+        },
+        "feature/features.4/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6244742221275965,
+          "sample_sd": 1.4562597808568299e-05,
+          "values": [
+            0.6244903529644013,
+            0.6244702696561814,
+            0.624462043762207
+          ]
+        },
+        "feature/features.4/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.10517362478673457,
+          "sample_sd": 0.002799903245292252,
+          "values": [
+            0.10200301447510719,
+            0.10730654374063014,
+            0.1062113161444664
+          ]
+        },
+        "feature/features.4/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2284649643878142,
+          "sample_sd": 0.0031242400837115415,
+          "values": [
+            0.2249404558122158,
+            0.23089374367594717,
+            0.22956069367527962
+          ]
+        },
+        "feature/features.4/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.2692978382110595e-08,
+          "sample_sd": 1.3679882785711717e-10,
+          "values": [
+            2.2818148136138914e-08,
+            2.2713840007781982e-08,
+            2.254694700241089e-08
+          ]
+        },
+        "feature/features.4/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.488303796553737e-07,
+          "sample_sd": 1.8691443899162773e-09,
+          "values": [
+            2.4714267090075736e-07,
+            2.48509146001652e-07,
+            2.508393220637117e-07
+          ]
+        },
+        "feature/features.5/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6643878517866134,
+          "sample_sd": 0.000520733976920722,
+          "values": [
+            0.6649217845678329,
+            0.6638814053058624,
+            0.664360365486145
+          ]
+        },
+        "feature/features.5/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5762985626935959,
+          "sample_sd": 0.00029624909457257796,
+          "values": [
+            0.5766093438148499,
+            0.576019378566742,
+            0.5762669656991959
+          ]
+        },
+        "feature/features.5/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.403731700527668,
+          "sample_sd": 0.0011510172745289476,
+          "values": [
+            0.40241822711229325,
+            0.40421256382465365,
+            0.40456431064605713
+          ]
+        },
+        "feature/features.7/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.45011705154975257,
+          "sample_sd": 0.0007154092051522179,
+          "values": [
+            0.4492976091980934,
+            0.4506173045158386,
+            0.45043624093532564
+          ]
+        },
+        "feature/features.7/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2693859341740608,
+          "sample_sd": 0.0008479922928758975,
+          "values": [
+            0.26857640078663825,
+            0.26931364458203316,
+            0.27026775715351103
+          ]
+        },
+        "feature/features.8/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.36901856566667557,
+          "sample_sd": 0.0006134228386338599,
+          "values": [
+            0.3683250811219215,
+            0.36924042011499403,
+            0.36949019576311115
+          ]
+        },
+        "feature/features.8/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.1/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.678777925380071,
+          "sample_sd": 0.004556839760286578,
+          "values": [
+            0.6779698781967163,
+            0.6836847351551056,
+            0.6746791627883911
+          ]
+        },
+        "feature/features.1/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5818241552670796,
+          "sample_sd": 0.0019720583335628068,
+          "values": [
+            0.5814418633460998,
+            0.5839593700885772,
+            0.5800712323665619
+          ]
+        },
+        "feature/features.1/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.03813844172408184,
+          "sample_sd": 0.0009101295740416881,
+          "values": [
+            0.037723735523223875,
+            0.03750952338725329,
+            0.039182066261768345
+          ]
+        },
+        "feature/features.1/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.136619999786218,
+          "sample_sd": 0.001591955571582209,
+          "values": [
+            0.13592547394633292,
+            0.13549330614805222,
+            0.1384412192642689
+          ]
+        },
+        "feature/features.1/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2.171496550242106e-08,
+          "sample_sd": 1.5291186038790222e-10,
+          "values": [
+            2.170652151107788e-08,
+            2.187192440032959e-08,
+            2.156645059585571e-08
+          ]
+        },
+        "feature/features.1/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5536979863723119,
+          "sample_sd": 0.006642699320269289,
+          "values": [
+            0.5524783200263976,
+            0.5608660025835037,
+            0.5477496365070343
+          ]
+        },
+        "feature/features.2/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5259860197305679,
+          "sample_sd": 0.0031164865136826436,
+          "values": [
+            0.5253988715410233,
+            0.529354318356514,
+            0.5232048692941665
+          ]
+        },
+        "feature/features.2/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.027919682188828787,
+          "sample_sd": 0.0005368107239663109,
+          "values": [
+            0.027825082752108574,
+            0.027436459557712078,
+            0.028497504256665706
+          ]
+        },
+        "feature/features.2/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.11666041200657686,
+          "sample_sd": 0.0011269756447251742,
+          "values": [
+            0.1164535085618496,
+            0.11565122392773629,
+            0.11787650353014469
+          ]
+        },
+        "feature/features.2/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.8333892027537027e-08,
+          "sample_sd": 2.2096635111629155e-10,
+          "values": [
+            1.8508732318878174e-08,
+            1.80855393409729e-08,
+            1.840740442276001e-08
+          ]
+        },
+        "feature/features.2/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.4/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.7866098703940709,
+          "sample_sd": 0.00025509594481196797,
+          "values": [
+            0.7866365751028062,
+            0.7868505634784698,
+            0.7863424726009369
+          ]
+        },
+        "feature/features.4/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6270156911929449,
+          "sample_sd": 9.862056437986424e-05,
+          "values": [
+            0.627103399348259,
+            0.6270347376346588,
+            0.6269089365959167
+          ]
+        },
+        "feature/features.4/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.11533560424049696,
+          "sample_sd": 0.0030512690665003587,
+          "values": [
+            0.11186845597028733,
+            0.11761176944673062,
+            0.11652658730447293
+          ]
+        },
+        "feature/features.4/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2393263088285923,
+          "sample_sd": 0.003264764417943401,
+          "values": [
+            0.23562673061490058,
+            0.24180341562628746,
+            0.24054878024458887
+          ]
+        },
+        "feature/features.4/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.8137693405151368e-08,
+          "sample_sd": 3.7015816127851095e-10,
+          "values": [
+            1.8550455570220946e-08,
+            1.783519983291626e-08,
+            1.8027424812316894e-08
+          ]
+        },
+        "feature/features.4/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.5/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6872777483463287,
+          "sample_sd": 0.00022629412029563786,
+          "values": [
+            0.6874666095018387,
+            0.6870269284248353,
+            0.6873397071123123
+          ]
+        },
+        "feature/features.5/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.5860854977766673,
+          "sample_sd": 0.00014426161274444735,
+          "values": [
+            0.5861883352756501,
+            0.585920590043068,
+            0.5861475680112839
+          ]
+        },
+        "feature/features.5/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.08655751099189123,
+          "sample_sd": 0.0023076391961959525,
+          "values": [
+            0.08389293181598187,
+            0.08790436153113843,
+            0.0878752396285534
+          ]
+        },
+        "feature/features.5/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.20741200764377912,
+          "sample_sd": 0.0028398460040044097,
+          "values": [
+            0.20413410059213638,
+            0.20912982400655747,
+            0.20897209833264352
+          ]
+        },
+        "feature/features.5/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.50523137002786,
+          "sample_sd": 0.0018418780740856824,
+          "values": [
+            0.5035196252346039,
+            0.5071803856730461,
+            0.5049940991759301
+          ]
+        },
+        "feature/features.7/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.505269250547886,
+          "sample_sd": 0.0010385977379923942,
+          "values": [
+            0.504436433506012,
+            0.5064329856991768,
+            0.504938332438469
+          ]
+        },
+        "feature/features.7/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.13659872405529022,
+          "sample_sd": 0.003945387087573921,
+          "values": [
+            0.13247261293530463,
+            0.1369892113685608,
+            0.14033434786200524
+          ]
+        },
+        "feature/features.7/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.2614476941088835,
+          "sample_sd": 0.003643155097220027,
+          "values": [
+            0.2574917188465595,
+            0.2621866200566292,
+            0.2646647434234619
+          ]
+        },
+        "feature/features.7/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.3540217157959938,
+          "sample_sd": 0.0011897902109218332,
+          "values": [
+            0.35266068506240844,
+            0.3548643954396248,
+            0.3545400668859482
+          ]
+        },
+        "feature/features.8/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.42463857308626174,
+          "sample_sd": 0.0008067620031567953,
+          "values": [
+            0.42377923702001574,
+            0.42537972317934036,
+            0.42475675905942917
+          ]
+        },
+        "feature/features.8/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.09419342296322186,
+          "sample_sd": 0.002484679254966351,
+          "values": [
+            0.0916354816019535,
+            0.09434707902371883,
+            0.09659770826399326
+          ]
+        },
+        "feature/features.8/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.21725667538444202,
+          "sample_sd": 0.002801675149197777,
+          "values": [
+            0.21421881479620936,
+            0.21781231136918067,
+            0.21973889998793603
+          ]
+        },
+        "feature/features.8/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        }
+      }
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "augment": false,
+      "training_shift": 0,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "difference": "blur minus max",
+      "metrics": {
+        "clean_accuracy": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.01483333333333329,
+          "sample_sd": 0.003354598833442419,
+          "values": [
+            0.0131,
+            0.012699999999999934,
+            0.01869999999999994
+          ]
+        },
+        "accuracy/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.024424999999999992,
+          "sample_sd": 0.00672090953666246,
+          "values": [
+            0.03015000000000001,
+            0.017024999999999957,
+            0.026100000000000012
+          ]
+        },
+        "consistency/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.025883333333333296,
+          "sample_sd": 0.00346467290423399,
+          "values": [
+            0.02927499999999994,
+            0.02234999999999998,
+            0.026024999999999965
+          ]
+        },
+        "accuracy/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.018899999999999955,
+          "sample_sd": 0.003068692718406346,
+          "values": [
+            0.022074999999999956,
+            0.018674999999999997,
+            0.01594999999999991
+          ]
+        },
+        "consistency/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.01515833333333331,
+          "sample_sd": 0.004400591816259856,
+          "values": [
+            0.016674999999999995,
+            0.01859999999999995,
+            0.010199999999999987
+          ]
+        },
+        "feature/features.1/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.01766487870216371,
+          "sample_sd": 0.012454672802109136,
+          "values": [
+            -0.005895215296745304,
+            -0.030706884574890236,
+            -0.016392536234855593
+          ]
+        },
+        "feature/features.1/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.007782858562469445,
+          "sample_sd": 0.005398655528564677,
+          "values": [
+            -0.002763046360015897,
+            -0.013493795061111369,
+            -0.007091734266281069
+          ]
+        },
+        "feature/features.1/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.003779246742526693,
+          "sample_sd": 0.002547456498516204,
+          "values": [
+            0.00194939173460007,
+            0.0066887312397360815,
+            0.002699617253243927
+          ]
+        },
+        "feature/features.1/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.006825946680704742,
+          "sample_sd": 0.004692246045779813,
+          "values": [
+            0.003227562779188148,
+            0.01213311496078967,
+            0.005117162302136408
+          ]
+        },
+        "feature/features.1/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -9.487072626749666e-10,
+          "sample_sd": 3.785051382641473e-10,
+          "values": [
+            -6.586313247680667e-10,
+            -8.106231689453126e-10,
+            -1.3768672943115207e-09
+          ]
+        },
+        "feature/features.1/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.10749907201528551,
+          "sample_sd": 0.00918829903029295,
+          "values": [
+            -0.09789798798561095,
+            -0.11620975829362873,
+            -0.10838946976661684
+          ]
+        },
+        "feature/features.2/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.05612529048919679,
+          "sample_sd": 0.004413869446444794,
+          "values": [
+            -0.051518245589733114,
+            -0.06031656198501584,
+            -0.056541063892841414
+          ]
+        },
+        "feature/features.2/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.006819582274059456,
+          "sample_sd": 0.0017628743781015557,
+          "values": [
+            -0.008667719845473768,
+            -0.005156584052741529,
+            -0.00663444292396307
+          ]
+        },
+        "feature/features.2/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.015391139006614684,
+          "sample_sd": 0.003905788988750175,
+          "values": [
+            -0.019372139006853112,
+            -0.011565178063511844,
+            -0.015236099949479096
+          ]
+        },
+        "feature/features.2/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 4.0729840596517074e-10,
+          "sample_sd": 3.2763696976019053e-10,
+          "values": [
+            7.733702659606942e-10,
+            1.415610313415537e-10,
+            3.069639205932643e-10
+          ]
+        },
+        "feature/features.2/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 8.549325390797927e-09,
+          "sample_sd": 5.153604697944736e-11,
+          "values": [
+            8.542257648969098e-09,
+            8.5016879864952e-09,
+            8.604030536929485e-09
+          ]
+        },
+        "feature/features.4/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.024441639741261827,
+          "sample_sd": 0.004879786866431013,
+          "values": [
+            0.019333483362197867,
+            0.029055420255661102,
+            0.02493601560592651
+          ]
+        },
+        "feature/features.4/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.009955302564303029,
+          "sample_sd": 0.001852351119820513,
+          "values": [
+            0.00796618106365199,
+            0.011630856275558488,
+            0.010268870353698611
+          ]
+        },
+        "feature/features.4/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.007729489852984735,
+          "sample_sd": 0.00589834721760594,
+          "values": [
+            0.014530539000034315,
+            0.004644873136281952,
+            0.004013057422637939
+          ]
+        },
+        "feature/features.4/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.007297066203753126,
+          "sample_sd": 0.005467838403452372,
+          "values": [
+            0.01360983116626735,
+            0.004045785343646968,
+            0.004235582101345059
+          ]
+        },
+        "feature/features.4/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -4.967053731282005e-12,
+          "sample_sd": 1.0637731532456824e-10,
+          "values": [
+            -6.109476089477528e-11,
+            1.1771917343139675e-10,
+            -7.152557373046749e-11
+          ]
+        },
+        "feature/features.4/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 3.0033618031666405e-09,
+          "sample_sd": 1.3268108173925508e-09,
+          "values": [
+            3.363890311902652e-09,
+            4.112648377940832e-09,
+            1.533546719656437e-09
+          ]
+        },
+        "feature/features.5/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.09504909292062125,
+          "sample_sd": 0.008341824386990895,
+          "values": [
+            -0.09682069227695467,
+            -0.08596377429962165,
+            -0.10236281218528742
+          ]
+        },
+        "feature/features.5/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.04406477531592049,
+          "sample_sd": 0.0038566547312595405,
+          "values": [
+            -0.04490029251575467,
+            -0.03985884842872622,
+            -0.04743518500328059
+          ]
+        },
+        "feature/features.5/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.007922618524233501,
+          "sample_sd": 0.010843970069956374,
+          "values": [
+            -0.02044400712251665,
+            -0.001608937847614289,
+            -0.0017149106025695637
+          ]
+        },
+        "feature/features.7/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.004685183731714874,
+          "sample_sd": 0.0060150699699002596,
+          "values": [
+            -0.011630250239372253,
+            -0.0011377829551696417,
+            -0.0012875180006027276
+          ]
+        },
+        "feature/features.7/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.09191473246614139,
+          "sample_sd": 0.0057579730693229835,
+          "values": [
+            -0.09851853156089785,
+            -0.08794452759623528,
+            -0.08928113824129105
+          ]
+        },
+        "feature/features.8/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.06402923729022343,
+          "sample_sd": 0.004377879696965104,
+          "values": [
+            -0.06904376859664918,
+            -0.06096817792654036,
+            -0.06207576534748077
+          ]
+        },
+        "feature/features.8/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.1/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.01949330159028373,
+          "sample_sd": 0.013282147673796185,
+          "values": [
+            -0.007257835006713953,
+            -0.033619496965408335,
+            -0.0176025727987289
+          ]
+        },
+        "feature/features.1/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.008493149224917099,
+          "sample_sd": 0.005699733394219547,
+          "values": [
+            -0.003344030284881616,
+            -0.014617622971534683,
+            -0.007517794418335
+          ]
+        },
+        "feature/features.1/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.00395895214329163,
+          "sample_sd": 0.0026988118653119503,
+          "values": [
+            0.0020295641124248517,
+            0.00704300498962402,
+            0.002804287327826019
+          ]
+        },
+        "feature/features.1/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.006890946092208232,
+          "sample_sd": 0.004780426374272481,
+          "values": [
+            0.003258840233087562,
+            0.012306767290830606,
+            0.005107230752706526
+          ]
+        },
+        "feature/features.1/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -8.518497149149587e-10,
+          "sample_sd": 2.540039774407117e-10,
+          "values": [
+            -7.688999176025404e-10,
+            -6.496906280517557e-10,
+            -1.13695859909058e-09
+          ]
+        },
+        "feature/features.1/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.10205724399884541,
+          "sample_sd": 0.009832627046617916,
+          "values": [
+            -0.09198108681440353,
+            -0.11162675138711925,
+            -0.10256389379501346
+          ]
+        },
+        "feature/features.2/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.05152585990031557,
+          "sample_sd": 0.004630363747980618,
+          "values": [
+            -0.04679700160026545,
+            -0.0560510048627853,
+            -0.051729573237895954
+          ]
+        },
+        "feature/features.2/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.0075840754970908164,
+          "sample_sd": 0.0018967033887466456,
+          "values": [
+            -0.009577001583576203,
+            -0.005801057970523833,
+            -0.007374166937172414
+          ]
+        },
+        "feature/features.2/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.016418972591559083,
+          "sample_sd": 0.004023870965922271,
+          "values": [
+            -0.02051872589886186,
+            -0.012475539848208428,
+            -0.01626265202760696
+          ]
+        },
+        "feature/features.2/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -1.0182460149129213e-10,
+          "sample_sd": 3.0106369405672486e-10,
+          "values": [
+            1.2218952178955056e-10,
+            -4.440546035766609e-10,
+            1.6391277313233925e-11
+          ]
+        },
+        "feature/features.2/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.4/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.024251611757278375,
+          "sample_sd": 0.003760508144874527,
+          "values": [
+            0.020140025901794423,
+            0.025098037981986954,
+            0.02751677138805375
+          ]
+        },
+        "feature/features.4/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.009988097151120515,
+          "sample_sd": 0.0015192350251352312,
+          "values": [
+            0.008366815257072502,
+            0.010218515014648433,
+            0.011378961181640612
+          ]
+        },
+        "feature/features.4/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.008245056239763895,
+          "sample_sd": 0.006177907135320606,
+          "values": [
+            0.015361877852678285,
+            0.005110525333881399,
+            0.004262765532731999
+          ]
+        },
+        "feature/features.4/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.007500697378317507,
+          "sample_sd": 0.00550866377769231,
+          "values": [
+            0.013861543035507184,
+            0.004309857749938972,
+            0.004330691349506366
+          ]
+        },
+        "feature/features.4/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.2184182802836115e-09,
+          "sample_sd": 2.8360919913981387e-10,
+          "values": [
+            1.5452504158020038e-09,
+            1.0371208190917985e-09,
+            1.0728836059570322e-09
+          ]
+        },
+        "feature/features.4/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.5/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.056627560059229566,
+          "sample_sd": 0.006330168286493391,
+          "values": [
+            -0.05917210490703584,
+            -0.049421064925193825,
+            -0.06128951034545904
+          ]
+        },
+        "feature/features.5/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.025745043301582338,
+          "sample_sd": 0.0028776220377708024,
+          "values": [
+            -0.026894092440605144,
+            -0.022470431113243095,
+            -0.027870606350898774
+          ]
+        },
+        "feature/features.5/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.01483522989352544,
+          "sample_sd": 0.005516583344231897,
+          "values": [
+            -0.008480166488885874,
+            -0.018390344217419627,
+            -0.017635178974270818
+          ]
+        },
+        "feature/features.5/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.014898265834649408,
+          "sample_sd": 0.00602704983565838,
+          "values": [
+            -0.00796201555728912,
+            -0.018857973915338527,
+            -0.017874808031320577
+          ]
+        },
+        "feature/features.5/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.007992646666367861,
+          "sample_sd": 0.008786302688481904,
+          "values": [
+            -0.002145994579791921,
+            0.012737806534767193,
+            0.01338612804412831
+          ]
+        },
+        "feature/features.7/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0041009715517361656,
+          "sample_sd": 0.004262366459874404,
+          "values": [
+            -0.0008207158446312812,
+            0.006539171981811531,
+            0.006584458518028247
+          ]
+        },
+        "feature/features.7/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.0036003537635008556,
+          "sample_sd": 0.003707012091424338,
+          "values": [
+            0.0006763331174850506,
+            -0.00558249017000198,
+            -0.0058949042379856376
+          ]
+        },
+        "feature/features.7/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.0022746439894040424,
+          "sample_sd": 0.0028563020711682777,
+          "values": [
+            0.001000644791126215,
+            -0.0035763954281806676,
+            -0.004248181331157674
+          ]
+        },
+        "feature/features.7/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.08832299343744916,
+          "sample_sd": 0.004155499051617458,
+          "values": [
+            -0.09302700479030612,
+            -0.08679097572565081,
+            -0.08515099979639057
+          ]
+        },
+        "feature/features.8/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.052471293171246824,
+          "sample_sd": 0.002638796925547176,
+          "values": [
+            -0.05548413546085357,
+            -0.05135899791717524,
+            -0.050570746135711664
+          ]
+        },
+        "feature/features.8/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.03399127468864123,
+          "sample_sd": 0.001514369237316535,
+          "values": [
+            -0.03225470731854438,
+            -0.03468189432621002,
+            -0.03503722242116929
+          ]
+        },
+        "feature/features.8/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.0335815741320451,
+          "sample_sd": 0.001373888062791896,
+          "values": [
+            -0.032062270575761775,
+            -0.03394580722451207,
+            -0.034736644595861454
+          ]
+        },
+        "feature/features.8/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        }
+      }
+    },
+    {
+      "augment": true,
+      "training_shift": 4,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "difference": "blur minus max",
+      "metrics": {
+        "clean_accuracy": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.006433333333333291,
+          "sample_sd": 0.002112660250332098,
+          "values": [
+            0.0041999999999999815,
+            0.008399999999999963,
+            0.006699999999999928
+          ]
+        },
+        "accuracy/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0004166666666666578,
+          "sample_sd": 0.005413082147292163,
+          "values": [
+            -0.005624999999999991,
+            0.004824999999999968,
+            0.0020499999999999963
+          ]
+        },
+        "consistency/k=6": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.005541666666666667,
+          "sample_sd": 0.005110426433609332,
+          "values": [
+            -0.00034999999999996145,
+            0.008199999999999985,
+            0.008774999999999977
+          ]
+        },
+        "accuracy/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.0005499999999999764,
+          "sample_sd": 0.010724999999999988,
+          "values": [
+            -0.012924999999999964,
+            0.00605,
+            0.005225000000000035
+          ]
+        },
+        "consistency/k=8": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.0022000000000000166,
+          "sample_sd": 0.009574281957410669,
+          "values": [
+            -0.013249999999999984,
+            0.0030249999999999444,
+            0.0036249999999999893
+          ]
+        },
+        "feature/features.1/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.00796110805670421,
+          "sample_sd": 0.004251418702704619,
+          "values": [
+            0.0032856675386429,
+            0.011594881153106695,
+            0.009002775478363034
+          ]
+        },
+        "feature/features.1/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.003672269733746828,
+          "sample_sd": 0.0018815799794753736,
+          "values": [
+            0.0016188294410705018,
+            0.005313709688186674,
+            0.004084270071983309
+          ]
+        },
+        "feature/features.1/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.003772549162308373,
+          "sample_sd": 0.0017681551233628859,
+          "values": [
+            0.0046884379774332005,
+            0.004894868434965609,
+            0.001734341074526309
+          ]
+        },
+        "feature/features.1/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.007055242733160651,
+          "sample_sd": 0.0032872029704342012,
+          "values": [
+            0.008734792500734334,
+            0.009163354855775824,
+            0.0032675808429717956
+          ]
+        },
+        "feature/features.1/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 3.725290298461945e-11,
+          "sample_sd": 1.0586118840522469e-10,
+          "values": [
+            1.0132789611816283e-10,
+            9.536743164062773e-11,
+            -8.493661880493221e-11
+          ]
+        },
+        "feature/features.1/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.09242553491592403,
+          "sample_sd": 0.004310195406341541,
+          "values": [
+            -0.09521932179927822,
+            -0.09459569215774533,
+            -0.08746159079074856
+          ]
+        },
+        "feature/features.2/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.04755957980553307,
+          "sample_sd": 0.0020653216890319645,
+          "values": [
+            -0.049118917965888964,
+            -0.04834256937503817,
+            -0.045217252075672065
+          ]
+        },
+        "feature/features.2/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.006240301958719892,
+          "sample_sd": 0.001005517884438732,
+          "values": [
+            -0.00581335213929415,
+            -0.005518709167838101,
+            -0.0073888445690274245
+          ]
+        },
+        "feature/features.2/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.014596202527483301,
+          "sample_sd": 0.002402410577466427,
+          "values": [
+            -0.013599032619595525,
+            -0.012852954366803157,
+            -0.01733662059605122
+          ]
+        },
+        "feature/features.2/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 6.337960561116545e-10,
+          "sample_sd": 3.437628236004949e-10,
+          "values": [
+            2.369284629821781e-10,
+            8.389353752136233e-10,
+            8.255243301391619e-10
+          ]
+        },
+        "feature/features.2/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 8.579379509162285e-09,
+          "sample_sd": 4.044890518702323e-11,
+          "values": [
+            8.623819822872747e-09,
+            8.569605549269e-09,
+            8.544713155345107e-09
+          ]
+        },
+        "feature/features.4/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.019962306912740074,
+          "sample_sd": 0.002721596193450556,
+          "values": [
+            -0.01731458058357238,
+            -0.019820139789581304,
+            -0.022752200365066533
+          ]
+        },
+        "feature/features.4/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.008432155307134,
+          "sample_sd": 0.0010654906034567313,
+          "values": [
+            -0.0073986166000366005,
+            -0.00837089478969577,
+            -0.00952695453166963
+          ]
+        },
+        "feature/features.4/k=6/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.009739493027329451,
+          "sample_sd": 0.0023984828565327913,
+          "values": [
+            0.012211619395017623,
+            0.007422151234745988,
+            0.009584708452224741
+          ]
+        },
+        "feature/features.4/k=6/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.010318205728133523,
+          "sample_sd": 0.0028242212113429644,
+          "values": [
+            0.013264557313919068,
+            0.007634457880258572,
+            0.010055601990222929
+          ]
+        },
+        "feature/features.4/k=6/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.0381142298380493e-10,
+          "sample_sd": 1.1934270446313272e-10,
+          "values": [
+            2.413988113403319e-10,
+            2.8312206268310737e-11,
+            4.172325134277215e-11
+          ]
+        },
+        "feature/features.4/k=6/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 6.542138176731302e-09,
+          "sample_sd": 3.504944963990296e-09,
+          "values": [
+            1.0509510093470485e-08,
+            3.865913947720381e-09,
+            5.250990489003041e-09
+          ]
+        },
+        "feature/features.5/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.11876124874750771,
+          "sample_sd": 0.0003918186205925878,
+          "values": [
+            -0.11877127339839932,
+            -0.1183645139932632,
+            -0.1191479588508606
+          ]
+        },
+        "feature/features.5/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.05397088317871098,
+          "sample_sd": 8.570873727105885e-05,
+          "values": [
+            -0.05405730738639836,
+            -0.053885908293724194,
+            -0.053969433856010385
+          ]
+        },
+        "feature/features.5/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.01511289231379829,
+          "sample_sd": 0.004550295836350465,
+          "values": [
+            -0.020356896114349377,
+            -0.01220714703798298,
+            -0.012774633789062517
+          ]
+        },
+        "feature/features.7/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.009038309204578376,
+          "sample_sd": 0.0025407654797975003,
+          "values": [
+            -0.011972130501270273,
+            -0.007574343490600544,
+            -0.007568453621864313
+          ]
+        },
+        "feature/features.7/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.07979111423492431,
+          "sample_sd": 0.00032295192189768035,
+          "values": [
+            -0.07964775453805922,
+            -0.0795646599829197,
+            -0.080160928183794
+          ]
+        },
+        "feature/features.8/k=6/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.05866967676480609,
+          "sample_sd": 4.899924412498865e-05,
+          "values": [
+            -0.05867726889848707,
+            -0.05861732459068292,
+            -0.05871443680524829
+          ]
+        },
+        "feature/features.8/k=6/aligned/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/aligned/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=6/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.1/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.006491940085093166,
+          "sample_sd": 0.00448345912234597,
+          "values": [
+            0.0017933527946472072,
+            0.010723749017715445,
+            0.006958718442916845
+          ]
+        },
+        "feature/features.1/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.002954815832773868,
+          "sample_sd": 0.0019826086619986086,
+          "values": [
+            0.0009293491125107467,
+            0.0048915895223617945,
+            0.0030435088634490626
+          ]
+        },
+        "feature/features.1/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.003960825325548649,
+          "sample_sd": 0.001880006597534457,
+          "values": [
+            0.004999880942702296,
+            0.00509196325391531,
+            0.0017906317800283414
+          ]
+        },
+        "feature/features.1/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.007106736568609874,
+          "sample_sd": 0.0033423853474259598,
+          "values": [
+            0.008929079967737202,
+            0.00914189109206201,
+            0.0032492386460304112
+          ]
+        },
+        "feature/features.1/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -6.899237632751455e-10,
+          "sample_sd": 3.3920031387662947e-10,
+          "values": [
+            -7.03334808349608e-10,
+            -1.0222196578979491e-09,
+            -3.4421682357787935e-10
+          ]
+        },
+        "feature/features.1/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.2/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.0853126879453659,
+          "sample_sd": 0.003616442502761242,
+          "values": [
+            -0.08749445331096639,
+            -0.08730540401935577,
+            -0.08113820650577552
+          ]
+        },
+        "feature/features.2/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.04242404442230863,
+          "sample_sd": 0.0015995847564158764,
+          "values": [
+            -0.04359794805049899,
+            -0.0430720558047295,
+            -0.040602129411697385
+          ]
+        },
+        "feature/features.2/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.006983525824546814,
+          "sample_sd": 0.0010324426110492513,
+          "values": [
+            -0.00653529362231493,
+            -0.006250953018665312,
+            -0.008164330832660199
+          ]
+        },
+        "feature/features.2/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.015662683663765595,
+          "sample_sd": 0.0023619831146094138,
+          "values": [
+            -0.014667923355102558,
+            -0.013960790488123903,
+            -0.018359337148070323
+          ]
+        },
+        "feature/features.2/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.4156103134155258e-10,
+          "sample_sd": 4.901168380560383e-10,
+          "values": [
+            1.1324882507324295e-10,
+            6.452202796936052e-10,
+            -3.3378601074219044e-10
+          ]
+        },
+        "feature/features.2/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.4/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.026919456235567758,
+          "sample_sd": 0.003737832954026422,
+          "values": [
+            -0.02323873445987712,
+            -0.026807738590240437,
+            -0.03071189565658572
+          ]
+        },
+        "feature/features.4/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.011156358146667452,
+          "sample_sd": 0.0015195480963644736,
+          "values": [
+            -0.009665131640434255,
+            -0.011101216101646383,
+            -0.012702726697921718
+          ]
+        },
+        "feature/features.4/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.010020109077294661,
+          "sample_sd": 0.0025472789621660344,
+          "values": [
+            0.012692462024092674,
+            0.007619729894399643,
+            0.009748135313391665
+          ]
+        },
+        "feature/features.4/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.010171848098436992,
+          "sample_sd": 0.0028733214367059265,
+          "values": [
+            0.013216414576768865,
+            0.007507664120197294,
+            0.009791465598344817
+          ]
+        },
+        "feature/features.4/k=8/interior/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 3.5862127939860047e-10,
+          "sample_sd": 6.586824542189487e-10,
+          "values": [
+            -3.680586814880363e-10,
+            9.164214134216292e-10,
+            5.275011062622085e-10
+          ]
+        },
+        "feature/features.4/k=8/interior/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.0,
+          "sample_sd": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "feature/features.5/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.08150826286474866,
+          "sample_sd": 0.0017376383267063316,
+          "values": [
+            -0.08103888049125674,
+            -0.08005353193283093,
+            -0.0834323761701583
+          ]
+        },
+        "feature/features.5/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.03594597851435347,
+          "sample_sd": 0.0007457393201251974,
+          "values": [
+            -0.03575632543563856,
+            -0.035313377451896666,
+            -0.0367682326555252
+          ]
+        },
+        "feature/features.5/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.012464258735378589,
+          "sample_sd": 0.002884066955209906,
+          "values": [
+            -0.009212530633807184,
+            -0.014712650269269947,
+            -0.013467595303058633
+          ]
+        },
+        "feature/features.5/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.015287395894527442,
+          "sample_sd": 0.003632936593903255,
+          "values": [
+            -0.011216867524385443,
+            -0.018200912541151054,
+            -0.01644440761804583
+          ]
+        },
+        "feature/features.5/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.5/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.005406211932500238,
+          "sample_sd": 0.0039301352687421244,
+          "values": [
+            -0.009821079790592213,
+            -0.004108541476726568,
+            -0.002289014530181932
+          ]
+        },
+        "feature/features.7/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.003310803691546164,
+          "sample_sd": 0.0019639572752011584,
+          "values": [
+            -0.005464979267120418,
+            -0.0028475349903106517,
+            -0.0016198968172074224
+          ]
+        },
+        "feature/features.7/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.006686635591586433,
+          "sample_sd": 0.00318256858271952,
+          "values": [
+            0.01019212366342545,
+            0.005889091962575921,
+            0.003978691148757929
+          ]
+        },
+        "feature/features.7/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.005663809937238713,
+          "sample_sd": 0.002927869599803647,
+          "values": [
+            0.009000102180242553,
+            0.0044692521870136614,
+            0.0035220754444599267
+          ]
+        },
+        "feature/features.7/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.7/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/raw/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.08565235893925031,
+          "sample_sd": 0.00040151869582364557,
+          "values": [
+            -0.08523070661425591,
+            -0.08603014093637462,
+            -0.0856962292671204
+          ]
+        },
+        "feature/features.8/k=8/raw/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.053458337954680135,
+          "sample_sd": 0.000328179553119022,
+          "values": [
+            -0.05321683527231219,
+            -0.05383199077844619,
+            -0.05332618781328202
+          ]
+        },
+        "feature/features.8/k=8/aligned/cosine_distance": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.018655555913845698,
+          "sample_sd": 0.002410371694120299,
+          "values": [
+            -0.01605915504395962,
+            -0.019085471490025513,
+            -0.02082204120755196
+          ]
+        },
+        "feature/features.8/k=8/aligned/relative_l2": {
+          "n": 3,
+          "missing": 0,
+          "mean": -0.02283861778974533,
+          "sample_sd": 0.002663734752120899,
+          "values": [
+            -0.019861541515588776,
+            -0.023657644557952856,
+            -0.024996667295694358
+          ]
+        },
+        "feature/features.8/k=8/interior/cosine_distance": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        },
+        "feature/features.8/k=8/interior/relative_l2": {
+          "n": 0,
+          "missing": 3,
+          "mean": null,
+          "sample_sd": null,
+          "values": []
+        }
+      }
+    }
+  ],
+  "four_conditions_present": true,
+  "sample_count": 10000,
+  "shift_distances": [
+    6,
+    8
+  ],
+  "runs": [
+    {
+      "settings": {
+        "pool": "max",
+        "augment": false,
+        "max_shift": 4,
+        "seed": 0,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_max_noaug_d3_lr0.1_e30_seed0.pt",
+      "checkpoint_sha256": "80e077a3d87c597e7b84efa4615a9be39fd7aad1ce5b41064686e4e155272245",
+      "settings_sha256": "f9d48b383bc14dab54427e8a5d9d28ac977840d2e63b4867317b74c688171646",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    },
+    {
+      "settings": {
+        "pool": "max",
+        "augment": false,
+        "max_shift": 4,
+        "seed": 1,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_max_noaug_d3_lr0.1_e30_seed1.pt",
+      "checkpoint_sha256": "7f0a057a2f9298654fc6c870a7850d9e72b391e837c672ab5856ab7cad57b743",
+      "settings_sha256": "126c9a66fa3de6eb86a863c49481a048464cc8d61618154787e14f0d181ad970",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    },
+    {
+      "settings": {
+        "pool": "max",
+        "augment": false,
+        "max_shift": 4,
+        "seed": 2,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_max_noaug_d3_lr0.1_e30_seed2.pt",
+      "checkpoint_sha256": "f8d2d8042e87b96bf029011ed1fd6196db2e1ea6b17ed9d07755984b33869d7c",
+      "settings_sha256": "2c08cef743b9caf05cc307a956e59248b06af240c664a9b923e541074273f7ac",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    },
+    {
+      "settings": {
+        "pool": "max",
+        "augment": true,
+        "max_shift": 4,
+        "seed": 0,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_max_aug4_d3_lr0.1_e30_seed0.pt",
+      "checkpoint_sha256": "c07c5dd3eef04493addbf73224e6ad64299362a36900989b01e680f7bfc21c00",
+      "settings_sha256": "05101c6590a4822b858cabc19f4c038a9065504a45500a13486cbe234fa2e4e5",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    },
+    {
+      "settings": {
+        "pool": "max",
+        "augment": true,
+        "max_shift": 4,
+        "seed": 1,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_max_aug4_d3_lr0.1_e30_seed1.pt",
+      "checkpoint_sha256": "4907bb6b1808a30da26ef4d2f5d4118c34ba2642465fff4305ff687b5d7a6e00",
+      "settings_sha256": "13ebdf799a6c5beddf9c425f6a1dd0ab1bc99094cb454cc5b27454c50f58bb80",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    },
+    {
+      "settings": {
+        "pool": "max",
+        "augment": true,
+        "max_shift": 4,
+        "seed": 2,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_max_aug4_d3_lr0.1_e30_seed2.pt",
+      "checkpoint_sha256": "ee21727bced14c036c91667d7b73f402cda6d6362d91cf82a4902bcc5616877d",
+      "settings_sha256": "edcfbe7689acdfb0a51ca438d807857faba32625ec772eae12c3a2d99ee2d4b7",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    },
+    {
+      "settings": {
+        "pool": "blur",
+        "augment": false,
+        "max_shift": 4,
+        "seed": 0,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_blur_noaug_d3_lr0.1_e30_seed0.pt",
+      "checkpoint_sha256": "9589d7571e61f5f016aabde2f5d730a7c2c4c14766f005c13ff915bf1873293c",
+      "settings_sha256": "2df16d7307c3be1d269ad1671554aa0466e457a229605f016ea7f6716aa09280",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    },
+    {
+      "settings": {
+        "pool": "blur",
+        "augment": false,
+        "max_shift": 4,
+        "seed": 1,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_blur_noaug_d3_lr0.1_e30_seed1.pt",
+      "checkpoint_sha256": "0e1a281e59adb5c4df0662614cb66b9310ac9fe4757fe20fb1a60c0c4875b5ea",
+      "settings_sha256": "f96428ec8030b49595fa972d82d821a8cb8a9a6df2236db18f5f66b31825e226",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    },
+    {
+      "settings": {
+        "pool": "blur",
+        "augment": false,
+        "max_shift": 4,
+        "seed": 2,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_blur_noaug_d3_lr0.1_e30_seed2.pt",
+      "checkpoint_sha256": "81ee47383cd6594b401ae13e04db733a1a1c4eb7f0132672de7467d1111ea251",
+      "settings_sha256": "1799c40982a6d4bc409fd619f7a6c2e87fbfd3aed57bba3c7325cdcf364ebfa1",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    },
+    {
+      "settings": {
+        "pool": "blur",
+        "augment": true,
+        "max_shift": 4,
+        "seed": 0,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_blur_aug4_d3_lr0.1_e30_seed0.pt",
+      "checkpoint_sha256": "16ba833e3bcb85b5454e49752e8de47401b34d56da527887ec86c8f27a1afe7d",
+      "settings_sha256": "b43a168d94a396ff653a16f43395e6b2a96e5be410c1df610238b650a6722018",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    },
+    {
+      "settings": {
+        "pool": "blur",
+        "augment": true,
+        "max_shift": 4,
+        "seed": 1,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_blur_aug4_d3_lr0.1_e30_seed1.pt",
+      "checkpoint_sha256": "d742efd51350536840c9ab7cc69f6723d387afeef405cc98eaff4b41ee1e468e",
+      "settings_sha256": "1a1005c47eff2ff6a85dd7fdc8708c72b5100b17310406c1a30d5fca9ddb428e",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    },
+    {
+      "settings": {
+        "pool": "blur",
+        "augment": true,
+        "max_shift": 4,
+        "seed": 2,
+        "lr": 0.1,
+        "n_epochs": 30,
+        "n_blocks": 3
+      },
+      "checkpoint": "valsplit42_blur_aug4_d3_lr0.1_e30_seed2.pt",
+      "checkpoint_sha256": "7fdaa56ba80459e57ca3397196fbc0df4aa810bedd0122021df53b2777baada1",
+      "settings_sha256": "cc527bdf4748c0ae431cc246a814f3baf9a4198e00115db02e014c9e5c2b1677",
+      "analysis_source_sha256": "9bdb48484b2ca20fa1e64c40984ea2d87e7e05fd5396acb710898b2b17451d79",
+      "evaluation_model_source_sha256": "59e461cd02cc0c44a9aef8f40d8ae3ec3e4c2dea62540ee8fd87be337ad410c4",
+      "dataset": "CIFAR-10 test split",
+      "inference_device": "mps"
+    }
+  ],
+  "verification": {
+    "source_main_commit": "c4d650e9ef020a419a7a0e39be645359042fdd70",
+    "cifar10_archive_md5": "c58f30108f718f92721af3b95e74349a",
+    "count_differences_from_published_runs": {
+      "valsplit42_blur_aug4_d3_lr0.1_e30_seed0.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      },
+      "valsplit42_blur_aug4_d3_lr0.1_e30_seed1.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      },
+      "valsplit42_blur_aug4_d3_lr0.1_e30_seed2.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      },
+      "valsplit42_blur_noaug_d3_lr0.1_e30_seed0.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      },
+      "valsplit42_blur_noaug_d3_lr0.1_e30_seed1.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      },
+      "valsplit42_blur_noaug_d3_lr0.1_e30_seed2.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      },
+      "valsplit42_max_aug4_d3_lr0.1_e30_seed0.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      },
+      "valsplit42_max_aug4_d3_lr0.1_e30_seed1.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      },
+      "valsplit42_max_aug4_d3_lr0.1_e30_seed2.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      },
+      "valsplit42_max_noaug_d3_lr0.1_e30_seed0.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      },
+      "valsplit42_max_noaug_d3_lr0.1_e30_seed1.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      },
+      "valsplit42_max_noaug_d3_lr0.1_e30_seed2.pt": {
+        "clean_correct_images": 0,
+        "consistency_6_image_directions": 0,
+        "consistency_8_image_directions": 0
+      }
+    }
+  }
+}
