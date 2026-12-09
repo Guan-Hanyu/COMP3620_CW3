@@ -6,6 +6,9 @@ from cw3 import get_loaders, build_model, train
 LEARNING_RATES = [0.01, 0.05, 0.1]
 
 CONDITIONS = [
+    ("max", False),
+    ("max", True),
+    ("blur", False),
     ("blur", True),
 ]
 
