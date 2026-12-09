@@ -14,7 +14,7 @@ from torchvision import datasets, transforms
 
 if torch.cuda.is_available():
     DEVICE = torch.device('cuda')
-elif torch.backends.mps.is_available():
+elif getattr(torch.backends, 'mps', None) is not None and torch.backends.mps.is_available():
     DEVICE = torch.device('mps')   # Apple silicon
 else:
     DEVICE = torch.device('cpu')
