@@ -1,6 +1,6 @@
 from cw3 import run_experiment
 
-# First batch: MaxPool without augmentation
+# Change POOL and AUGMENT to run each of the four conditions
 POOL = "blur"
 AUGMENT = True
 SEEDS = [0, 1, 2]
